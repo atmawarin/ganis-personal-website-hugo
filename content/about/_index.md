@@ -25,7 +25,7 @@ player:
   - k: "Save point"
     v: "Phone in a drawer, 6&nbsp;to&nbsp;9&nbsp;PM"
   - k: "Stats"
-    v: "Chicken at parties, lion at ping-pong"
+    v: "Chicken at parties, lion at Mario Kart"
 levels:
   - id: "papua"
     label: "Day one"

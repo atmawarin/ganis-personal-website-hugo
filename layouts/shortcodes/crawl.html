@@ -1,0 +1,24 @@
+{{- /* Opening crawl, after Dan Perri, 1977. The flat copy is the real content; the moving one is a costume. */ -}}
+{{- $body := .Inner | markdownify -}}
+<section class="crawl" data-crawl aria-label="Opening crawl">
+  <div class="crawl__stage" aria-hidden="true">
+    {{ with .Get "intro" }}<p class="crawl__intro">{{ . }}</p>{{ end }}
+    <div class="crawl__plane">
+      <div class="crawl__text">
+        {{ with .Get "episode" }}<p class="crawl__episode">{{ . }}</p>{{ end }}
+        {{ with .Get "title" }}<p class="crawl__title">{{ . }}</p>{{ end }}
+        {{ $body }}
+      </div>
+    </div>
+  </div>
+  <div class="crawl__flat">
+    {{ with .Get "intro" }}<p class="crawl__intro-flat">{{ . }}</p>{{ end }}
+    {{ with .Get "episode" }}<p class="crawl__episode">{{ . }}</p>{{ end }}
+    {{ with .Get "title" }}<p class="crawl__title">{{ . }}</p>{{ end }}
+    {{ $body }}
+  </div>
+  <p class="crawl__controls">
+    <button type="button" class="crawl__btn" data-crawl-flat>Read it normally</button>
+    <button type="button" class="crawl__btn" data-crawl-play>Play the crawl</button>
+  </p>
+</section>

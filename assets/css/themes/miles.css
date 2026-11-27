@@ -1,0 +1,23 @@
+/* Reid Miles, Blue Note sleeves, 1956: one tint, hard edges, type as loud as the horns. */
+.theme-miles { --p-bg:#f4f2ec; --p-ink:#111214; --p-muted:#55585e; --p-accent:#0f5fc2; --p-rule:rgba(17,18,20,.2);
+  --p-display:'Oswald','Franklin Gothic Condensed','Arial Narrow',sans-serif; --p-text:'Libre Franklin','Helvetica Neue',sans-serif; --p-meta:'Oswald',sans-serif; --p-measure: 36em; --p-size: clamp(1.04rem,1.14vw,1.15rem); --p-lh:1.7; }
+.theme-miles .piece { overflow: hidden; }
+.theme-miles .piece__ornament { display: block; position: absolute; inset: 0 0 auto 0; height: 300px; pointer-events: none; }
+.theme-miles .piece__ornament span { position: absolute; top: 0; }
+.theme-miles .piece__ornament span:nth-child(1) { right: 0; width: min(22vw, 300px); height: 230px; background: var(--p-accent); }
+.theme-miles .piece__ornament span:nth-child(2) { right: min(22vw, 300px); width: 12px; height: 230px; background: var(--p-ink); }
+.theme-miles .piece__ornament span:nth-child(3) { right: calc(min(22vw, 300px) / 2 - 34px); top: 81px; width: 68px; height: 68px; border-radius: 50%; background: var(--p-bg); }
+.theme-miles .piece__ornament span:nth-child(4) { display: none; }
+.theme-miles .piece__head { position: relative; }
+.theme-miles .piece__kicker, .theme-miles .piece__byline { text-transform: uppercase; letter-spacing: .14em; font-weight: 600; }
+.theme-miles .piece__title { text-transform: uppercase; font-weight: 700; font-size: clamp(2.7rem, 8.2vw, 6.6rem); line-height: .94; letter-spacing: -.005em; max-width: 10ch; }
+.theme-miles .piece__title::first-line { color: var(--p-accent); }
+.theme-miles .piece__dek { max-width: 34ch; font-style: normal; font-weight: 600; }
+.theme-miles .piece__byline { border-top: 6px solid var(--p-ink); }
+.theme-miles .piece__body h2 { text-transform: uppercase; font-weight: 700; font-size: 1.7rem; letter-spacing: .01em; line-height: 1.05; padding-top: .5em; border-top: 6px solid var(--p-accent); display: inline-block; }
+.theme-miles .piece__body figure { margin: 2.2em -10%; }
+.theme-miles .piece__body figure img { border: 1px solid var(--p-ink); display: block; width: 100%; }
+.theme-miles .piece__body figcaption { font-size: .82rem; line-height: 1.5; margin-top: 12px; color: var(--p-muted); }
+.theme-miles .piece__body blockquote { border-left: 6px solid var(--p-accent); font-style: normal; font-weight: 600; }
+.theme-miles .piece__body a { color: var(--p-accent); }
+@media (max-width: 760px) { .theme-miles .piece__ornament { opacity: .25; } .theme-miles .piece__body figure { margin: 2em 0; } }

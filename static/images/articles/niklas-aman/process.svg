@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="820" viewBox="0 0 800 820" role="img" aria-label="The path of the redesign. Round one gave five directions and I said no. Round two gave five more and I said no again. Then I set the pages myself, asked for three directions, built, picked one, and fixed it three times.">
+  <rect width="800" height="820" fill="#f4f2ec"/>
+  <g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#111214">
+
+    <!-- round one -->
+    <text x="40" y="48" font-size="16" font-weight="700" letter-spacing="2.5">ROUND ONE · SELL THE MUSIC</text>
+    <g fill="none" stroke="#111214" stroke-width="2.5">
+      <rect x="40" y="68" width="68" height="68"/><rect x="120" y="68" width="68" height="68"/><rect x="200" y="68" width="68" height="68"/><rect x="280" y="68" width="68" height="68"/>
+    </g>
+    <rect x="360" y="68" width="68" height="68" fill="#111214"/>
+    <text x="394" y="111" font-size="24" font-weight="700" fill="#f4f2ec" text-anchor="middle">7.1</text>
+    <text x="40" y="168" font-size="18">Five directions, three juries.</text>
+    <text x="40" y="192" font-size="18">The licensing page wins.</text>
+    <path d="M440 102 H588" stroke="#111214" stroke-width="2.5"/>
+    <circle cx="644" cy="102" r="52" fill="#0f5fc2"/>
+    <text x="644" y="115" font-size="36" font-weight="700" fill="#ffffff" text-anchor="middle">NO</text>
+    <text x="644" y="184" font-size="17" font-style="italic" text-anchor="middle">"A musician is</text>
+    <text x="644" y="207" font-size="17" font-style="italic" text-anchor="middle">an artist first."</text>
+
+    <path d="M40 236 H760" stroke="#111214" stroke-width="1" opacity=".3"/>
+
+    <!-- round two -->
+    <text x="40" y="282" font-size="16" font-weight="700" letter-spacing="2.5">ROUND TWO · EXPRESS THE PERSON</text>
+    <g fill="none" stroke="#111214" stroke-width="2.5">
+      <rect x="40" y="302" width="68" height="68"/><rect x="120" y="302" width="68" height="68"/><rect x="200" y="302" width="68" height="68"/>
+    </g>
+    <rect x="280" y="302" width="68" height="68" fill="#111214"/><rect x="360" y="302" width="68" height="68" fill="#111214"/>
+    <text x="314" y="345" font-size="24" font-weight="700" fill="#f4f2ec" text-anchor="middle">7.3</text>
+    <text x="394" y="345" font-size="24" font-weight="700" fill="#f4f2ec" text-anchor="middle">7.3</text>
+    <text x="40" y="402" font-size="18">Five new directions, three new juries.</text>
+    <text x="40" y="426" font-size="18">Two of them tie.</text>
+    <path d="M440 336 H588" stroke="#111214" stroke-width="2.5"/>
+    <circle cx="644" cy="336" r="52" fill="#0f5fc2"/>
+    <text x="644" y="349" font-size="36" font-weight="700" fill="#ffffff" text-anchor="middle">NO</text>
+    <text x="644" y="418" font-size="17" font-style="italic" text-anchor="middle">"Doesn't scream</text>
+    <text x="644" y="441" font-size="17" font-style="italic" text-anchor="middle">different."</text>
+
+    <path d="M40 470 H760" stroke="#111214" stroke-width="1" opacity=".3"/>
+
+    <!-- three builds -->
+    <text x="40" y="516" font-size="16" font-weight="700" letter-spacing="2.5">THREE DIRECTIONS, BUILT · MOVING LIKE A FILM</text>
+    <g fill="none" stroke="#111214" stroke-width="2.5">
+      <rect x="40" y="536" width="226" height="86"/><rect x="287" y="536" width="226" height="86"/>
+    </g>
+    <rect x="534" y="536" width="226" height="86" fill="#0f5fc2"/>
+    <text x="153" y="588" font-size="24" font-weight="700" text-anchor="middle">THE QUAY</text>
+    <text x="400" y="588" font-size="24" font-weight="700" text-anchor="middle">THE STRING</text>
+    <text x="647" y="588" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">THE CRATE</text>
+    <text x="153" y="650" font-size="17" text-anchor="middle">a morning by the water</text>
+    <text x="400" y="650" font-size="17" text-anchor="middle">six strings you can pluck</text>
+    <text x="647" y="650" font-size="17" font-weight="700" text-anchor="middle">forty sleeves. Yes.</text>
+
+    <path d="M40 680 H760" stroke="#111214" stroke-width="1" opacity=".3"/>
+
+    <!-- three fixes -->
+    <text x="40" y="722" font-size="16" font-weight="700" letter-spacing="2.5">THEN THREE FIXES</text>
+    <g font-size="18">
+      <text x="40" y="752"><tspan font-weight="700" fill="#0f5fc2">1</tspan><tspan dx="12">Take the research labels off. Let him speak.</tspan></text>
+      <text x="40" y="778"><tspan font-weight="700" fill="#0f5fc2">2</tspan><tspan dx="12">Play the real thing, not a pretend player.</tspan></text>
+      <text x="40" y="804"><tspan font-weight="700" fill="#0f5fc2">3</tspan><tspan dx="12">Stop making people scroll five screens to meet him.</tspan></text>
+    </g>
+  </g>
+</svg>

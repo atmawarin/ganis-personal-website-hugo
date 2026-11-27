@@ -367,3 +367,29 @@ if (play) {
     }
   });
 }
+
+// Opening crawl (perri theme): plays once, then hands over to the flat text. No JS or reduced motion = flat only.
+for (const crawl of document.querySelectorAll("[data-crawl]")) {
+  const text = crawl.querySelector(".crawl__text");
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const flat = () => crawl.classList.remove("is-crawling");
+  const play = () => {
+    if (still.matches) return;
+    crawl.classList.remove("is-crawling");
+    void crawl.offsetWidth; // restart the animations
+    crawl.classList.add("is-crawling");
+  };
+  crawl.querySelector("[data-crawl-flat]").addEventListener("click", flat);
+  crawl.querySelector("[data-crawl-play]").addEventListener("click", play);
+  text.addEventListener("animationend", flat);
+  crawl.dataset.ready = "";
+  // Start when the reader gets there, not while they're still on the title.
+  // Hold the stage paused (so the layout doesn't jump), then roll when it's in view.
+  if (!still.matches) {
+    crawl.classList.add("is-crawling", "is-waiting");
+    const seen = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { seen.disconnect(); crawl.classList.remove("is-waiting"); }
+    }, { threshold: 0.5 });
+    seen.observe(crawl);
+  }
+}

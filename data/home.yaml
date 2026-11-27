@@ -15,12 +15,23 @@ now:
   - k: "Writing"
     v: "This website, apparently. My 2026 goal was six art-directed essays. I got a little carried away."
 truths:
-  - "I'm a lion at ping-pong and a chicken at parties. I learned ping-pong in a room so narrow you couldn't step back, only sideways."
-  - "I was SoftwareSeni's thirteenth employee. I left twelve years later, which I've decided isn't a coincidence."
-  - "I keep a note on my phone to remember my baristas: *Mas Imbu. Buzzcut.*"
-  - "My father's best joke was a pun about fruit and money. I inherited the joke and, worse, the face that goes with it."
-  - "I think Bringhurst's *The Elements of Typographic Style* is about as close to a bible as I've got. My favourite typeface is Chaparral."
-  - "I have scored 71 mechanical keyboards in a spreadsheet, some mine, some borrowed from the community. My favourite came third in my own ranking. One of the five I kept has never been scored, so officially it's a zero."
-  - "I have finished two marathons. I have uninstalled Mobile Legends considerably more than two times."
-  - "If I'm ever in a coma, play me Explosions in the Sky. I've put that in writing."
-  - "At two I was shipped from Papua to Malang on the KM Rinjani, which was also two. We were both very small for the journey."
+  - "At parties I'm a chicken, the kind that studies the snack table as if there might be a quiz later. At Mario Kart I'm a lion. The two have never met, and I'd like to keep it that way."
+  - "Please don't ask me where to eat. I have only two ratings, 10 and 6, and I hand them out the way a broken vending machine hands out change: loudly, and with no connection to what you put in."
+  - "I dropped out of college twice, which you'd think would have taught me something the first time. Somehow I've done all right anyway. I'd love to credit hard work, but the honest answer is luck, and an obscene amount of it."
+  - "My father had one great joke, a pun about fruit and money, and he told it like a family heirloom. It turns out it was. I got the joke and, worse, the face that goes with it."
+  - "The closest thing I have to a bible is Bringhurst's *The Elements of Typographic Style*, which says less about my faith than about my priorities. My favourite typeface is Chaparral. I'm happy to explain why, and that's the problem."
+  - "At one point I had access to almost every holy grail mechanical keyboard on Earth, the kind grown men discuss in lowered voices. Now I type on a goddamn Apple keyboard. Full size, though. Joke's on you."
+  - "I've finished two marathons. One took five hours. The other took twelve, which is less a race than a full working day. I don't plan to do a third. Fingers crossed. It's just, yeah, yikes."
+  - "If I'm ever in a coma, please play me Niklas Åman. He has forty albums. Either I'll wake up before the last one, or I'll finally have found the time to hear them all."
+  - "At two I was shipped from Papua to Malang on the KM Rinjani, which was also two. We were both very small for the journey, though only one of us was expected to do any of the work."
+  - { t: "I once ran 21 kilometres without any preparation. I could describe it in more detail, but one word covers it, and the word is hell.", y: 2019 }
+  - { t: "I'm rarely sick, and I like to mention it. I'm mentioning it now, as it happens, from the edge of a cold.", y: 2019 }
+  - { t: "There was a slightly embarrassing episode in which I ate an entire bowl of salad meant for the whole table. In my defence, it was salad. Nobody guards the salad.", y: 2019 }
+  - { t: "Whoever invented WD-40, thank you. It melts rust, and I've come to believe it would melt most other problems if you sprayed with enough conviction.", y: 2020 }
+  - { t: "The vast view above doesn't frighten me at all. Ask me to stare into the abyss at the bottom of the sea, though, and I need to sit down. Both are enormous amounts of nothing. Only one of them seems to be looking back.", y: 2021 }
+  - { t: "I finally fixed the car. From now on I park far away from the tree, which is the closest I come to learning a lesson.", y: 2021 }
+  - { t: "I've introduced a no-more-keycaps policy. It's a simple rule: work with what you already have. I wrote it down so I'd have something to point at when I'm weak.", y: 2022 }
+  - { t: "Clean water is right there. I turn a handle and it comes out cold, hot or neither, as if this were normal. My ancestors walked a long way for a single bucket of it. I try to remember that, usually while it's running.", y: 2024 }
+  - { t: "I've decided the measure of a good driver is whether the passenger can fall asleep. By that standard I'm excellent, though I've never been sure if it's the driving or the conversation.", y: 2024 }
+  - { t: "After years of thought, I've arrived at a system: buy a LOT of good pants. That's the whole system. Right?", y: 2025 }
+  - { t: "My work setup is very good. Perfect, even, the best I've ever had. It could maybe use a few plants, which is what people say about rooms they have no intention of improving.", y: 2026 }

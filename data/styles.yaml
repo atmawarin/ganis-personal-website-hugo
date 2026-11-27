@@ -353,3 +353,31 @@ pintori:
   display_name: "Bricolage Grotesque"
   ink: "#d7262a"
   note: "Pintori ran Olivetti's advertising for more than twenty years. He sold typewriters without showing much of the typewriter: numbers tumbling across the page, letters in red and yellow, a machine reduced to the joy of pressing keys. Olivetti also hired poets and architects. Their theory was that a machine for writing deserved to be beautiful."
+perri:
+  designer: "Dan Perri"
+  work: "An opening crawl for a space opera"
+  place: "Los Angeles"
+  year: 1977
+  faces: "News Cycle (after News Gothic)"
+  fonts: "News+Cycle:wght@400;700"
+  display: "News+Cycle:wght@700"
+  weight: 700
+  italic: false
+  stack: "'News Cycle', 'News Gothic', sans-serif"
+  display_name: "News Cycle"
+  ink: "#f2c94c"
+  note: "Perri spent months on a block of yellow type that slides away into space, and delivered it about a month before the film opened in May 1977. The idea came from the Flash Gordon serials of the 1930s, which caught the audience up on the story before the next episode. It's a summary dressed as a spectacle, which is the only kind of summary anyone has ever enjoyed."
+miles:
+  designer: "Reid Miles"
+  work: "Blue Note Records album sleeves"
+  place: "New York"
+  year: 1956
+  faces: "Oswald & Libre Franklin (for the condensed gothics)"
+  fonts: "Oswald:wght@400;600;700&family=Libre+Franklin:ital,wght@0,400;0,600;1,400"
+  display: "Oswald:wght@700"
+  weight: 700
+  italic: false
+  stack: "'Oswald', 'Franklin Gothic Condensed', 'Arial Narrow', sans-serif"
+  display_name: "Oswald"
+  ink: "#0f5fc2"
+  note: "Miles designed close to five hundred sleeves for Blue Note between 1956 and 1967: Francis Wolff's session photographs cropped hard and washed in one colour, with type as loud as the horn section. By most accounts he didn't much care for jazz, and traded his free copies for classical records. He worked from what the producer told him about each session. It may be the best argument there is for a good brief."

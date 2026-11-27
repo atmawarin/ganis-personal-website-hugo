@@ -128,7 +128,14 @@ main > * { width: min(100% - 2 * var(--gutter), var(--wide) - 2 * var(--gutter))
 /* ---------- title page (home) ---------- */
 .titlepage { padding-top: clamp(28px, 6vw, 72px); padding-bottom: clamp(32px, 6vw, 64px); }
 .titlepage__slug { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
-.titlepage__name { margin: clamp(18px, 4vw, 40px) 0 0; font-weight: normal; line-height: 1; }
+/* Flex makes the h1 sit beside the floated frontispiece instead of under it, so the
+   name is fitted to the room next to the photo. Min-height = the home face's height:
+   narrower faces sit on the same baseline and the caption below never jumps. */
+.titlepage__name {
+  display: flex; flex-direction: column; justify-content: flex-end;
+  min-height: calc(clamp(5.5rem, 24vw, 19rem) * 0.95);
+  margin: clamp(18px, 4vw, 40px) 0 0; font-weight: normal; line-height: 1;
+}
 .namesetter {
   display: block;
   background: none;
@@ -263,7 +270,7 @@ main > * { width: min(100% - 2 * var(--gutter), var(--wide) - 2 * var(--gutter))
   line-height: 0.9;
   letter-spacing: -0.035em;
 }
-.title-block__dek { max-width: 46rem; font-size: clamp(1.15rem, 1.7vw, 1.35rem); color: var(--ink-2); margin: 20px 0 0; }
+.title-block__dek { max-width: 46rem; font-size: clamp(1.15rem, 1.7vw, 1.35rem); color: var(--ink-2); margin: 44px 0 0; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
 .filters button, .filters a {
   font-family: var(--f-mono);
@@ -286,20 +293,33 @@ main > * { width: min(100% - 2 * var(--gutter), var(--wide) - 2 * var(--gutter))
 .plain-list { list-style: none; padding-top: 0; }
 .plain-list li { padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 1.3rem; }
 
-/* ---------- truths ---------- */
-.truths__list { list-style: none; counter-reset: t; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0 48px; }
-.truths__list li { counter-increment: t; position: relative; padding: 18px 0 18px 3.2rem; border-bottom: 1px solid var(--rule); font-size: 1.1rem; line-height: 1.45; }
-.truths__list li::before {
-  content: counter(t);
-  position: absolute; left: 0; top: 10px;
-  font-family: var(--f-display);
-  font-weight: 800;
-  font-style: italic;
-  font-size: 2.2rem;
-  line-height: 1;
-  color: var(--red);
+/* ---------- past the colophon: things that are true, one column, as long as it gets ---------- */
+.tail {
+  --edge: max(var(--gutter), calc((100% - var(--wide)) / 2 + var(--gutter)));
+  padding: clamp(72px, 11vw, 144px) var(--edge) clamp(40px, 6vw, 64px);
+  border-top: 3px double var(--ink);
 }
-.truths__list p { margin: 0; }
+.tail__head, .tail__list, .tail__end { max-width: 36rem; margin-left: auto; margin-right: auto; }
+.tail__head { margin-bottom: clamp(24px, 4vw, 48px); }
+.tail__h { font-family: var(--f-display); font-weight: 800; font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1; letter-spacing: -0.01em; margin: 14px 0 18px; font-synthesis: none; }
+.tail__dek { margin: 0; font-size: 1.15rem; line-height: 1.5; color: var(--ink-2); }
+.tail__list { list-style: none; padding: 0; }
+.tail__item { padding: clamp(28px, 4.5vw, 48px) 0; border-bottom: 1px solid var(--rule); }
+.tail__no {
+  display: block; width: max-content; margin-bottom: 10px;
+  font-family: var(--f-display); font-weight: 800; font-style: italic; font-size: clamp(3rem, 7vw, 4.4rem); line-height: 0.9;
+  color: var(--red); text-decoration: none; font-variant-numeric: lining-nums; font-synthesis: none;
+}
+.tail__item p { margin: 0; font-family: var(--f-text); font-size: clamp(1.3rem, 2.6vw, 1.7rem); line-height: 1.38; color: var(--ink); text-wrap: pretty; }
+.tail__count:has(> .tail__at:empty) { visibility: hidden; }
+.tail__year { display: block; margin-top: 12px; font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--muted); }
+.tail__end { margin-top: clamp(48px, 8vw, 96px); font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--muted); }
+.tail__end a { color: var(--ink); }
+.tail__count {
+  position: sticky; bottom: 16px; width: max-content; margin: 24px 0 0 auto; padding: 6px 12px;
+  font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.06em; font-variant-numeric: tabular-nums;
+  color: var(--ink-2); background: var(--paper); border: 1px solid var(--rule); border-radius: 999px;
+}
 
 /* ---------- shelf spines + now ---------- */
 .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px; }
@@ -787,3 +807,88 @@ kbd { font-family: var(--f-mono); font-size: 0.72em; font-weight: 500; padding: 
 @media (max-width: 760px) { .frontispiece { display: none; } }
 .about-portrait { margin: 0 0 28px; }
 .theme-caslon .piece__body figure img { filter: grayscale(1) sepia(.15) contrast(1.05); }
+
+/* ---------- motion, after Funkhaus ----------
+   One curve, three speeds: 0.4s for hands (hover), 0.8s for arrivals, 1s for wipes and rules.
+   Everything arrives once, rising into place. Hidden states live behind html.motion, which
+   head.html sets only when motion is welcome (and takes back if global.js never arrives).
+   Above the fold it is pure CSS keyframes, so the name and page titles never wait for JS;
+   below the fold global.js adds .is-in as things scroll in. Essay pages keep their own art
+   direction: none of this touches .piece__body. */
+:root { --ease: cubic-bezier(.4, 0, .2, 1); --t-ui: .4s; --t-in: .8s; --t-wipe: 1s; }
+
+/* hover roll: the label rolls up and a red copy (a text-shadow, so no duplicate text) takes its place */
+.roll { display: inline-block; overflow: hidden; vertical-align: bottom; line-height: 1.25; }
+.roll > span { display: inline-block; text-shadow: 0 1.25em var(--red); transition: transform var(--t-ui) var(--ease); }
+@media (hover: hover) { a:hover > .roll > span { transform: translateY(-1.25em); } }
+a:focus-visible > .roll > span { transform: translateY(-1.25em); }
+.specimen-row a { transition: background-color var(--t-ui) var(--ease); }
+.specimen-row__title { transition: transform var(--t-ui) var(--ease), color var(--t-ui) var(--ease); }
+.featured__title { transition: color var(--t-ui) var(--ease); }
+
+/* on load, above the fold: CSS only */
+@keyframes rise-in { from { opacity: 0; translate: 0 var(--rise, 12px); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes mask-up { from { translate: 0 140%; } }
+@keyframes wipe-up { from { clip-path: inset(100% -16px 0 -16px); translate: 0 40px; } to { clip-path: inset(-16px); translate: none; } }
+@keyframes title-up { from { clip-path: inset(100% -50% -0.35em -50%); translate: 0 0.3em; } to { clip-path: inset(-50% -50% -0.35em -50%); translate: none; } }
+
+html.motion .titlepage__slug span { animation: rise-in var(--t-in) var(--ease) both; }
+html.motion .titlepage__slug span:nth-child(2) { animation-delay: .07s; }
+html.motion .titlepage__slug span:nth-child(3) { animation-delay: .14s; }
+/* the name rises from below a baseline mask; the mask stays for the drop-and-rise on each press */
+html.motion .titlepage__name { clip-path: inset(-50% -50% 0 -50%); }
+html.motion .namesetter { animation: mask-up var(--t-wipe) var(--ease) .1s both; }
+/* frontispiece: the Funkhaus wipe, opening upward from the bottom edge */
+html.motion .frontispiece img { animation: wipe-up var(--t-wipe) var(--ease) .2s both; }
+html.motion .frontispiece figcaption { animation: fade-in var(--t-in) var(--ease) 1s both; }
+html.motion .titlepage__caption { animation: rise-in var(--t-in) var(--ease) .5s both; }
+html.motion .proof { animation: rise-in var(--t-in) var(--ease) .6s both; }
+/* index titles wipe up from their baseline; the dek follows at 0.2s and the filters at 0.3s */
+html.motion .title-block__h { animation: title-up var(--t-wipe) var(--ease) both; }
+html.motion .title-block__dek { animation: rise-in var(--t-in) var(--ease) .2s both; }
+html.motion .filters { animation: rise-in var(--t-in) var(--ease) .3s both; }
+
+/* on scroll, below the fold: fade up once, staggered within each section (--d from global.js) */
+html.motion :is(.featured__card, .now, .home-letters > *) {
+  opacity: 0; translate: 0 var(--rise, 20px);
+  transition: opacity var(--t-in) var(--ease) var(--d, 0s), translate var(--t-in) var(--ease) var(--d, 0s);
+}
+html.motion :is(.featured__card, .now, .home-letters > *).is-in { opacity: 1; translate: none; }
+/* index rows: the hairline is ruled first, then the entry is set on it (no rise) */
+html.motion .specimen-row { position: relative; }
+html.motion .specimen-row a { border-bottom-color: transparent; }
+html.motion .specimen-row::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--rule); transform: scaleX(0); transform-origin: left; transition: transform var(--t-wipe) var(--ease) var(--d, 0s); pointer-events: none; }
+html.motion .specimen-row > a > * { opacity: 0; transition: opacity var(--t-in) var(--ease) calc(var(--d, 0s) + .2s); }
+html.motion .specimen-row.is-in::after { transform: none; }
+html.motion .specimen-row.is-in > a > * { opacity: 1; }
+/* a #link into something still rising would land short by the rise; give the target that room */
+html.motion :is(.block, .home-letters) :target { scroll-margin-top: 32px; }
+
+/* section heads: the rule is drawn across from the left, then the words rise onto it */
+html.motion .block__h { position: relative; border-bottom-color: transparent; }
+html.motion .block__h::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform var(--t-wipe) var(--ease) var(--d, 0s); }
+html.motion .block__h > * { opacity: 0; translate: 0 12px; transition: opacity var(--t-in) var(--ease) calc(var(--d, 0s) + .15s), translate var(--t-in) var(--ease) calc(var(--d, 0s) + .15s); }
+html.motion .block__h.is-in::after { transform: none; }
+html.motion .block__h.is-in > * { opacity: 1; translate: none; }
+
+/* the shelf: spines grow up from the plank (they're rotated 180deg, so the local top is the floor) */
+html.motion .spine { clip-path: inset(0 0 100% 0); transition: clip-path var(--t-wipe) var(--ease) var(--d, 0s); }
+html.motion .spine.is-in { clip-path: inset(0); }
+
+/* the tail: each true thing pops up as it reaches the reader. The numeral wipes up from its baseline, then the line rises onto the page */
+html.motion .tail__no { clip-path: inset(100% -20% -0.2em -20%); translate: 0 0.35em; transition: clip-path var(--t-in) var(--ease), translate var(--t-in) var(--ease); }
+html.motion :is(.tail__item p, .tail__year) { opacity: 0; translate: 0 28px; scale: 0.97; transform-origin: left top; transition: opacity var(--t-in) var(--ease) .12s, translate var(--t-in) var(--ease) .12s, scale var(--t-in) var(--ease) .12s; }
+html.motion .tail__item { border-bottom-color: transparent; position: relative; }
+html.motion .tail__item::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--rule); transform: scaleX(0); transform-origin: left; transition: transform var(--t-wipe) var(--ease) .2s; }
+html.motion .tail__item.is-in .tail__no { clip-path: inset(-20% -20% -0.2em -20%); translate: none; }
+html.motion .tail__item.is-in :is(p, .tail__year) { opacity: 1; translate: none; scale: 1; }
+html.motion .tail__item.is-in::after { transform: none; }
+
+@media print {
+  html.motion * { animation: none !important; opacity: 1 !important; translate: none !important; scale: none !important; clip-path: none !important; }
+  html.motion .block__h { border-bottom-color: var(--ink); }
+  html.motion .block__h::after, html.motion .specimen-row::after, html.motion .tail__item::after { display: none; }
+  .tail__count { display: none; }
+  html.motion .specimen-row a { border-bottom-color: var(--rule); }
+}

@@ -1,5 +1,47 @@
-// Three small things, nothing else: the name that resets itself in another
+// Small things, nothing else: motion, the name that resets itself in another
 // face, the language filter on the essay index, and the about-page game.
+
+// Motion, after Funkhaus: one curve (EASE), and things arrive once as they scroll in.
+// head.html sets html.motion before first paint. Above the fold is CSS only; here we
+// only mark the things further down as they arrive.
+const root = document.documentElement;
+const EASE = "cubic-bezier(.4, 0, .2, 1)";
+const moving = () => root.classList.contains("motion") && "animate" in root;
+const ARRIVE = ".block__h, .featured__card, .specimen-row, .spine, .now, .home-letters > *";
+if (root.classList.contains("motion")) {
+  const arrive = new IntersectionObserver((entries) => {
+    const now = entries.filter((e) => e.isIntersecting).map((e) => e.target);
+    now.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+    // stagger within each section, not across the screen, so a section never waits on the one above
+    const count = new Map();
+    now.forEach((el) => {
+      const group = el.closest("section, .block, ol, ul") || root;
+      const k = count.get(group) || 0;
+      count.set(group, k + 1);
+      el.style.setProperty("--d", Math.min(k, 5) * 0.07 + "s");
+      el.classList.add("is-in");
+      arrive.unobserve(el);
+    });
+  }, { rootMargin: "0px 0px 8% 0px" });
+  document.querySelectorAll(ARRIVE).forEach((el) => arrive.observe(el));
+  // past the colophon: each item pops when it is well inside the screen, one at a time, not before
+  const tail = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); tail.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -12% 0px" });
+  document.querySelectorAll(".tail__item").forEach((el) => tail.observe(el));
+  root.dataset.motionReady = "";
+}
+
+// Hover roll on the nav and the little arrow links: wrap the label so CSS can roll it.
+for (const a of document.querySelectorAll(".masthead__nav a, .block__h a")) {
+  if (a.children.length) continue;
+  const roll = document.createElement("span");
+  roll.className = "roll";
+  roll.innerHTML = "<span></span>";
+  roll.firstChild.textContent = a.textContent;
+  a.textContent = "";
+  a.append(roll);
+}
 
 const setter = document.querySelector(".namesetter");
 if (setter) {
@@ -14,6 +56,8 @@ if (setter) {
   faces.push({ f: "", n: "Fraunces", d: "Undercase Type", y: 2020, home: true });
   let i = -1;
 
+  // The h1 sits beside the floated photo, so its width is the room the name has.
+  // Every face is set at the home size first, then shrunk until it fits that room.
   const fit = () => {
     setter.style.fontSize = "";
     const room = setter.parentElement.clientWidth;
@@ -23,25 +67,53 @@ if (setter) {
     }
   };
 
+  const apply = (f) => {
+    if (f.home) {
+      setter.removeAttribute("style");
+      fit();
+      caption.innerHTML = `Set in <em>Fraunces</em>, Undercase Type, 2020. <span class="titlepage__hint">Back where we started. Press again for another round.</span>`;
+    } else {
+      setter.style.fontFamily = f.f;
+      setter.style.fontWeight = f.w || 400;
+      setter.style.fontStyle = f.i ? "italic" : "normal";
+      setter.style.letterSpacing = "0";
+      setter.style.fontVariationSettings = "normal";
+      fit();
+      caption.innerHTML = `Set in <em>${f.n}</em>, after <strong>${f.d.replace(/^The /, "the ")}</strong>, ${f.y}. <span class="titlepage__hint">${i + 1} of ${faces.length - 1}.</span>`;
+    }
+    if (moving()) caption.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: EASE });
+  };
+
+  // With motion on, the old face drops below the baseline and the new one rises in its place.
+  // A second press mid-change skips straight to the next face, so fast clicking never queues.
+  let busy = false;
   setter.addEventListener("click", () => {
     i = (i + 1) % faces.length;
     const f = faces[i];
-    if (f.home) {
-      setter.removeAttribute("style");
-      caption.innerHTML = `Set in <em>Fraunces</em>, Undercase Type, 2020. <span class="titlepage__hint">Back where we started. Press again for another round.</span>`;
-      return;
+    if (!moving() || busy) {
+      setter.getAnimations().forEach((a) => a.cancel());
+      busy = false;
+      return apply(f);
     }
-    setter.style.fontFamily = f.f;
-    setter.style.fontWeight = f.w || 400;
-    setter.style.fontStyle = f.i ? "italic" : "normal";
-    setter.style.letterSpacing = "0";
-    setter.style.fontVariationSettings = "normal";
-    fit();
-    caption.innerHTML = `Set in <em>${f.n}</em>, after <strong>${f.d.replace(/^The /, "the ")}</strong>, ${f.y}. <span class="titlepage__hint">${i + 1} of ${faces.length - 1}.</span>`;
+    busy = true;
+    // start fetching the next face now; once the old one has dropped, wait at most 300ms for it
+    const ready = f.home || !document.fonts ? null : document.fonts.load(`${f.i ? "italic " : ""}${f.w || 400} 1em ${f.f}`).catch(() => {});
+    const out = setter.animate([{ transform: "none" }, { transform: "translateY(140%)" }], { duration: 200, easing: "cubic-bezier(.4, 0, 1, 1)", fill: "forwards" });
+    out.finished
+      .then(() => Promise.race([ready, new Promise((r) => setTimeout(r, 300))]))
+      .then(() => {
+        if (out.playState === "idle") throw 0; // cancelled by a faster press meanwhile
+        apply(f);
+        const back = setter.animate([{ transform: "translateY(140%)" }, { transform: "none" }], { duration: 520, easing: EASE });
+        out.cancel();
+        return back.finished;
+      })
+      .then(() => { busy = false; }, () => {});
   });
   // fonts arrive late on slow connections; re-fit when they do
-  if (document.fonts) document.fonts.addEventListener("loadingdone", () => i >= 0 && !faces[i].home && fit());
-  window.addEventListener("resize", () => i >= 0 && !faces[i].home && fit());
+  if (document.fonts) document.fonts.addEventListener("loadingdone", fit);
+  window.addEventListener("resize", fit);
+  fit();
 }
 
 const filters = document.querySelectorAll(".filters button[data-filter]");
@@ -391,5 +463,19 @@ for (const crawl of document.querySelectorAll("[data-crawl]")) {
       if (entries.some((e) => e.isIntersecting)) { seen.disconnect(); crawl.classList.remove("is-waiting"); }
     }, { threshold: 0.5 });
     seen.observe(crawl);
+  }
+}
+
+// past the colophon: the little counter shows how far down the list the reader is
+{
+  const at = document.querySelector(".tail__at");
+  const items = [...document.querySelectorAll(".tail__item")];
+  if (at && items.length && "IntersectionObserver" in window) {
+    const seen = new Set();
+    const count = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) seen.add(e.target); });
+      at.textContent = items.reduce((n, el, k) => (seen.has(el) ? k + 1 : n), 0) || "";
+    }, { rootMargin: "0px 0px -40% 0px" });
+    items.forEach((el) => count.observe(el));
   }
 }

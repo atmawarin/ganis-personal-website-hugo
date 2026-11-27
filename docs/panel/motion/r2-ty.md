@@ -1,0 +1,13 @@
+SCORE: 7.5/10
+SIGN-OFF: no
+
+## Verdict
+The motion treats letterforms well. I stepped all 27 faces plus the Fraunces return at 1280px, measuring canvas ink bounds against the h1 clip `inset(-50% -50% -10% -50%)`. Nothing clips: the smallest margin was 47px under the ink (Jost), 130px over it (Anton), and the widest faces (Playfair Black Italic, Bungee, Limelight, Major Mono) fit with 8–12px to spare. The index titles keep 32–69px below the descender inside `-0.35em`, so none are cut. Fonts are not a problem on home: all faces load before first press because the specimen rows already use them, and no `loadingdone` fired during 28 presses. The "set into a forme" metaphor holds, but the mask edge is not at the baseline. It sits 47–117px below it, depending on the face, and it collides with the caption. One small fix is needed before sign-off.
+
+## MUST-FIX
+1. **Rising ink overlaps the caption on every press.** File `assets/css/main.css`, rule `html.motion .titlepage__name` (and the `.titlepage__name` clip in the `@keyframes`-era block, if still present). At 1280px the clip bottom is y=533 and the caption top is y=522, so letters draw over the first 11px of "Set in …" during the 200ms drop and the 520ms rise (visible in `screens/switcher-rising.png`). Change `clip-path: inset(-50% -50% -10% -50%)` to `clip-path: inset(-50% -50% 0 -50%)`. This is safe: the worst-case ink bottom sits 18px above the h1 box bottom (Jost 47px minus the old 29px overhang), and the worst glyph overshoot below the baseline is 8px. At 375px the old clip (326) is 9px short of the caption (335) and `0` clears it too. Re-check Jost and Zilla Slab after the change.
+
+## NICE-TO-HAVE
+1. **Make the baseline consistent across faces.** The edge is 47px (Jost) to 117px (Zilla Slab) under the ink because `line-height: .86` puts each face's baseline at a different height. After `fit()` in `assets/js/global.js`, set a `--base` variable from a probe or from `measureText().fontBoundingBoxDescent` and use it as the clip's bottom inset. Then every face rises from the same line, which is the idea of a forme.
+2. **Guard slow-network font arrival.** In the click handler in `global.js`, wait for `document.fonts.load(`${f.w||400} 1em ${f.f}`, "Ganis")`, raced against 300ms, before `apply(f)`, so the `loadingdone` re-`fit()` can't resize the name mid-rise. This is untested on home, where the fonts are already warm, but the risk is real on pages with cold faces.
+3. **Give the title's descender room.** On /articles/ the "p" in Specimens ends 34px under the box, and the dek margin is 36px, so they touch. Raise `.title-block__dek` margin-top to 44px (`assets/css/main.css`, line ~273).

@@ -18,20 +18,193 @@ truths:
   - "At parties I'm a chicken, the kind that studies the snack table as if there might be a quiz later. At Mario Kart I'm a lion. The two have never met, and I'd like to keep it that way."
   - "Please don't ask me where to eat. I have only two ratings, 10 and 6, and I hand them out the way a broken vending machine hands out change: loudly, and with no connection to what you put in."
   - "I dropped out of college twice, which you'd think would have taught me something the first time. Somehow I've done all right anyway. I'd love to credit hard work, but the honest answer is luck, and an obscene amount of it."
-  - "My father had one great joke, a pun about fruit and money, and he told it like a family heirloom. It turns out it was. I got the joke and, worse, the face that goes with it."
   - "The closest thing I have to a bible is Bringhurst's *The Elements of Typographic Style*, which says less about my faith than about my priorities. My favourite typeface is Chaparral. I'm happy to explain why, and that's the problem."
-  - "At one point I had access to almost every holy grail mechanical keyboard on Earth, the kind grown men discuss in lowered voices. Now I type on a goddamn Apple keyboard. Full size, though. Joke's on you."
+  - "At one point I had access to almost every holy grail mechanical keyboard on Earth, the kind grown men discuss in lowered voices. Now I type on a plain Apple keyboard. Full size, though. Joke's on you."
   - "I've finished two marathons. One took five hours. The other took twelve, which is less a race than a full working day. I don't plan to do a third. Fingers crossed. It's just, yeah, yikes."
   - "If I'm ever in a coma, please play me Niklas Åman. He has forty albums. Either I'll wake up before the last one, or I'll finally have found the time to hear them all."
   - "At two I was shipped from Papua to Malang on the KM Rinjani, which was also two. We were both very small for the journey, though only one of us was expected to do any of the work."
+  - { t: "When we got out of school early, my classmates and I walked home over two mountains. One was called Gunung Empat Ratus, Mount Four Hundred. The other was Gunung Aduh Mama, which translates roughly as Mount Oh Mother. Both names were accurate.", y: 2011 }
+  - { t: "In the middle of the river where we swam, a huge rock had popped up for no clear reason. We called it Batu Tengah, Middle Rock. Children are not poets, but they are rarely wrong.", y: 2011 }
+  - { t: "One of my proudest achievements at the office was getting a quote from Dwight Schrute put up there. Some people leave a legacy. I left a line from *The Office*, which is arguably the same thing.", y: 2017 }
+  - { t: "Things I learned in 2018: I tried to cook. The entry has two more words, and the words are ‘total failure.’", y: 2018 }
+  - { t: "In 2018 I set out to wake up at 4:30 every morning. I managed it 39 times, which, out of 365, is less a habit than a rumour.", y: 2018 }
+  - { t: "I walked 2,364,213 steps in 2018. I know because something on my wrist counted them, and I wrote the number down as if it were an achievement.", y: 2018 }
+  - { t: "After a 10K at Adi Sutjipto I wrote, 'I'll come back next year.' I did, and the next year it was an obstacle run, with mud and barbed wire. That's what I get for keeping promises.", y: 2018 }
+  - { t: "According to the app, I wake up early 93 percent of the time. The secret is three alarms. One is reckless, two isn't enough, three is just right. Any more and I'm just angry.", y: 2019 }
+  - { t: "The first few months I tried waking up early, I spent the extra time watching football highlights. Waking up early, it turns out, doesn't make you productive. It only makes you early.", y: 2019 }
+  - { t: "I once argued, in an essay, that books can help you lose weight. Even I was surprised. The sentence ends 'Lho!?', which is Indonesian for 'wait, what?'", y: 2019 }
+  - { t: "From my 2019 list of essays to write: 'How to win at ping pong even though you suck.' I never wrote it. I'm still doing the research.", y: 2019 }
+  - { t: "Same list: 'Have multiple chargers around is the best thing that you can do.' Not one of the best things. The best. I stand by it.", y: 2019 }
+  - { t: "I've asked, in writing, why sleeping eight hours makes me sleepy. Nobody has answered, possibly because they were asleep.", y: 2019 }
   - { t: "I once ran 21 kilometres without any preparation. I could describe it in more detail, but one word covers it, and the word is hell.", y: 2019 }
+  - { t: "I once wanted to design my workplace so that even at my worst I'd perform well. It's a good idea. I came up with it, I think, at my best.", y: 2019 }
+  - { t: "Whoever invented Ya Kun Kaya Toast, thank you. I wrote that it was 'mighty delicious', which is not a phrase I've ever used about a person.", y: 2019 }
+  - { t: "A note to myself from May 2019: stop telling the same joke over and over again. I've read it many times since. Over and over, you might say.", y: 2019 }
+  - { t: "I once dreamed I had back pain. I woke up to find I'd slept with a pillow under my back, and my back really did hurt. For once my subconscious was simply reporting the news.", y: 2019 }
+  - { t: "In March I thanked the sun for giving the earth life, for keeping things dynamic and fun, and for warming this little planet. In fairness, it had been working on all three for a while.", y: 2019 }
+  - { t: "On a list of things I was grateful for: 'Opportunity to create a great spreadsheet.' I wasn't being ironic. I'd like that on the record.", y: 2019 }
   - { t: "I'm rarely sick, and I like to mention it. I'm mentioning it now, as it happens, from the edge of a cold.", y: 2019 }
+  - { t: "I traded a 2015 MacBook Pro for a 2019 MacBook Air and regretted it enough to put it on my list of essays. Chrome took most of the power, and 128GB turned out to be maddeningly little. Next time, I wrote, max out the RAM. I've never written a sterner sentence.", y: 2019 }
+  - { t: "My idea for a productivity app: you race yesterday's version of yourself, like the ghost in Mario Kart. I've never built it. Yesterday's me would be furious.", y: 2019 }
+  - { t: "Kids' movies nowadays are made for the parents, not the kids. I'm a parent, so I'm not complaining. I'm just noticing.", y: 2019 }
+  - { t: "If you're born with an over-optimistic outlook in your genes, will you be happy forever? I put it on my list of essays, then did the optimistic thing and assumed I'd get to it.", y: 2019 }
+  - { t: "I really enjoy the ping pong table. It helps satiate what I called, without shame, my 'almost hyper competitive urge.' The 'almost' would not survive cross-examination.", y: 2019 }
+  - { t: "My ping pong notes: keep the shot simple. Short, quick, placed with intention, no unnecessary risk. I only smash when I feel a natural flow to smash. It's the most coherent strategy I've ever written down, including for business.", y: 2019 }
+  - { t: "I bought a large Spibelt for my running kit, tried it and declared it marvellous. Few things in my life have been called marvellous. A belt with a pocket is one of them.", y: 2019 }
   - { t: "There was a slightly embarrassing episode in which I ate an entire bowl of salad meant for the whole table. In my defence, it was salad. Nobody guards the salad.", y: 2019 }
+  - { t: "I ran five kilometres in the gym, my heart rate peaked at about 180, which I believe is the most it does, and I almost fell over. I logged it as a run. It was closer to an incident.", y: 2019 }
+  - { t: "I once thanked my legs in writing: 'both of my good old reliable legs, that bring me anywhere.' Then I signed off with 'Thanks leg!', in the singular, which suggests one of them did most of the work.", y: 2019 }
+  - { t: "I nearly missed a plane by a fraction of a minute. It was very early in the morning, and a Gojek driver saved me from what I called 'a lot of potential problems.' I didn't list them. I didn't need to.", y: 2019 }
+  - { t: "In March 2019 it rained in Yogyakarta for about fifteen hours, starting around ten in the morning, and there were floods everywhere. I wrote it all down, as though the city might forget.", y: 2019 }
+  - { t: "I live in a city where I can still see the sky. I wrote that down as something to be grateful for, which says a lot about what I expect from cities.", y: 2019 }
+  - { t: "Ketoprak Kuburan, which means Graveyard Ketoprak, is delicious. They're generous with the peanut sauce and the vegetables are fresh. The name, so far, has not been a warning.", y: 2019 }
+  - { t: "I woke up around three one morning and couldn't get back to sleep, so I decided to wake up instead. I'd like to call it discipline. It was surrender, with a better title.", y: 2019 }
+  - { t: "I once thanked Sutawijaya, who cleared the forest that later became Yogyakarta, for doing the hard thing. He planted the seed of the place I call home. I've contributed, so far, a journal entry.", y: 2019 }
+  - { t: "In Papua we only had TVRI, the state channel. Anything else needed a satellite dish. In 1998 the internet in our little town cost 12,500 rupiah an hour and was good for mIRC and nothing else. Even so, random junior high kids knew that Davor Šuker was lethal.", y: 2020 }
+  - { t: "I'm grateful for the library in the middle of Sorong's city hall, where I read fairy tales in elementary school, before it burned down. It was a highlight of my childhood. I'd like to point out that the fire was after my time.", y: 2020 }
+  - { t: "My grandfather's house in Malanu, in Papua, was absurdly big. Four fish ponds, two duck pens, two chicken coops, a swamp, an orange grove and a cassava field. As a child I assumed everyone's grandfather had a swamp.", y: 2020 }
+  - { t: "Whoever opened the book rental shop in Pasar Remu, thank you. I borrowed plenty of books there during my time in Papua. It was my mini heaven.", y: 2020 }
+  - { t: "I finally finished *The Hitchhiker's Guide to the Galaxy*, which is full of hilarious phrases I wanted to copy. I copied none of them, because I wasn't in note-taking mode. It's the closest I'll come to stealing from Douglas Adams.", y: 2020 }
+  - { t: "I'm grateful for ridiculously delicious bananas. Easy to eat, attractive as hell, and full of good things. It's the best review I've ever written, and it was for fruit.", y: 2020 }
+  - { t: "I'm grateful to whoever invented the Fat Lime Americano at Simetri. Hands down my favourite coffee ever, and I've had a lot of coffee, as you'll see further down this list.", y: 2020 }
+  - { t: "Watches today are ridiculously resilient. I can swim with mine. I can drop it from three metres. I've never asked myself why I'd be dropping it from three metres.", y: 2020 }
+  - { t: "A question I once asked myself, seriously: what hilarious prank could I pull off without being abusive, if I were the head of the company? I'm the head of a company now. Nobody has been warned.", y: 2020 }
+  - { t: "A small win from yesterday, as I recorded it: 'I don't buy anything at all for my mechanical keyboard.' A day. One whole day.", y: 2020 }
+  - { t: "I've written 'I'm grateful for the gift of fart' in my journal twice, a year apart. Both times I meant it.", y: 2020 }
+  - { t: "Real football, fantasy football or PlayStation? I asked myself this in July 2020 and answered on the next line: PlayStation. No further questions.", y: 2020 }
+  - { t: "The day before a marathon, my head convinced me the bed was the best answer and that I shouldn't run. To be fair to my head, that day it was right. It's never been right on any other day.", y: 2020 }
+  - { t: "Of all Jim Carrey's films that lead people astray, I think *Yes Man* leads them furthest. I say this as a fan, which is the only way anyone should say it.", y: 2020 }
+  - { t: "I'm grateful to have found a world I love: a world of words and typing and typography. It's a small world. The rent is reasonable, apart from the keyboards.", y: 2020 }
+  - { t: "If self-driving cars take over and we stop driving, will Hot Wheels and Tomica still be popular? I've never seen anyone else worry about this, which is why I do.", y: 2020 }
+  - { t: "What's the English for *kurang ajar*? I asked in 2020. 'Rude' is close, but it's missing the part where your grandmother is watching.", y: 2020 }
+  - { t: "Why does a bolster feel so good? And why is there a limit on how big a bolster can be? I asked both questions on a Monday in May. It was a slow Monday.", y: 2020 }
+  - { t: "Why does coffee only work for two weeks before it goes downhill? I asked, and then had a coffee while I waited for an answer.", y: 2020 }
   - { t: "Whoever invented WD-40, thank you. It melts rust, and I've come to believe it would melt most other problems if you sprayed with enough conviction.", y: 2020 }
+  - { t: "I can be pretentious in coffee shops. I once asked my journal how I could be more original, more genuine. Both questions, I realise, are quite pretentious.", y: 2020 }
+  - { t: "I kept reading the news when I should have been focused on my fitness. 'This is stupid,' I wrote. It was March 2020, so I had an excuse. I didn't give myself one.", y: 2020 }
+  - { t: "When everyone around me is speaking English, I have trouble thinking and speaking in Indonesian. It's my first language. It just likes to be asked properly.", y: 2020 }
+  - { t: "My definition of optimisation: become ridiculously good at something and then bad at something else. I've optimised a lot.", y: 2020 }
+  - { t: "Before the half marathon at the foot of Merapi, I lost two kilograms, exactly on target, and somehow felt a little superior. To whom, the entry doesn't say.", y: 2020 }
+  - { t: "I nearly skipped the Volcano Run when I saw rain that morning, and the traffic was brutal. I went anyway. Between kilometres five and ten we ran through Merapi mist, and it was glorious. I'd describe it more modestly, but I'd be lying.", y: 2020 }
+  - { t: "I'm grateful for my healthy hair. Men start balding, and I'm lucky that mine is still there, intact. Intact was the word I used, as if it were an ancient temple.", y: 2020 }
+  - { t: "I'm grateful to the people who built HTML and CSS without getting paid. They opened up a world of boundless possibility, and also, eventually, this website. Sorry.", y: 2020 }
+  - { t: "I'm grateful to the inventor of air conditioning, and for the luxury of having it at home. In Yogyakarta it's closer to armour.", y: 2020 }
+  - { t: "I'm grateful to Thomas Edison and Nikola Tesla, who shaped the modern world with electricity. I thanked them in the same sentence, which I understand neither of them would have liked.", y: 2020 }
+  - { t: "I'm grateful to the man who sold me the standing desk behind me. It makes me healthier. It's behind me, which may be part of the problem.", y: 2020 }
+  - { t: "My replacement laptop arrived: MacBook Pro, 15 inches, Core i7, 16GB of RAM. 'Woof!' I wrote. 'This beast is fast.' I'm not proud of the woof.", y: 2020 }
+  - { t: "On the 31st of March I thanked Alan Adler for the AeroPress Go. The one I bought arrived on the 2nd of April. I'd been grateful in advance.", y: 2020 }
+  - { t: "Other things I thanked, in writing, in 2020: Milo, rice, tempe, and, on one memorable day, a jackfruit and some sawo. My journal reads like a market.", y: 2020 }
+  - { t: "Wes Anderson's films are usually very slow, and the humour is dry. And yet I remember almost every one of them. I can't tell you the plots, but I can tell you the colours.", y: 2020 }
+  - { t: "Square Enix, thank you for filling my life with games, from Final Fantasy and Dragon Quest onwards. I wrote this as if it were a eulogy. Nobody had died.", y: 2020 }
+  - { t: "I'm grateful to Shigeru Miyamoto, who created Mario and Bowser and gave me a love of video games, which, in turn, helped my career. I don't usually admit that Bowser was involved.", y: 2020 }
+  - { t: "In 2019 I ran 179 times, 821 kilometres. In 2020 I ran 68 times, 245 kilometres, down 70 percent. The caption I put under the chart was one word: 'Shame...' I meant every dot.", y: 2020 }
+  - { t: "In my 2020 annual review I called myself the ultimate jack of all trades, master of none. 'Ultimate' was the only part I claimed to have mastered.", y: 2020 }
+  - { t: "I'm grateful I've never been to jail. Or lived in jail. I wanted to be thorough.", y: 2021 }
+  - { t: "I'm grateful for a reliable printer. 'God,' I wrote. 'Finally.' Anyone who has owned a printer will recognise this as a prayer.", y: 2021 }
+  - { t: "The sound of my keyboard is delicious. It's borderline criminal for a board to sound this good and look this good, I wrote, and added a smiley, which I'd now like struck from the record.", y: 2021 }
+  - { t: "I'm grateful I don't live in the agricultural era, ploughing a field in a heatwave for most of the day. I wrote this sitting down, indoors, under an air conditioner, which I'm told is the point.", y: 2021 }
+  - { t: "A blind knocked over a glass of water next to my keyboard, which was plugged in. The water missed. Things can go really bad if that happens, I noted, as though I'd invented the idea.", y: 2021 }
+  - { t: "I'm grateful our roof hasn't flown off yet, even with yesterday's wind. 'Yet' is the most honest word in that sentence.", y: 2021 }
+  - { t: "I'm sometimes careless with my equipment, and the rain comes in through the window, and somehow none of it is broken yet. I listed this as gratitude. I could also have listed it as a warning.", y: 2021 }
+  - { t: "'I'm grateful that I can run again this morning!! How about that!!! Huh?' Five exclamation marks and a 'huh'. It was a big day.", y: 2021 }
+  - { t: "I'm grateful for the gift of morning. If I run in the next ten minutes, I wrote, I'll find heaven, and I don't have any doubt whatsoever about that. Heaven, it turns out, has a ten-minute window.", y: 2021 }
   - { t: "The vast view above doesn't frighten me at all. Ask me to stare into the abyss at the bottom of the sea, though, and I need to sit down. Both are enormous amounts of nothing. Only one of them seems to be looking back.", y: 2021 }
+  - { t: "I ran five kilometres at under seven minutes a kilometre. 'How amazing was that?' I asked, and then, in case anyone had missed it, 'For 5 km nonetheless!'", y: 2021 }
+  - { t: "'I feel good, although I'm ridiculously unproductive.' I wrote that in April 2021, and it may be the most balanced I've ever been.", y: 2021 }
+  - { t: "I don't always need to obey my monkey brain. Sometimes it's better to watch the urge and let it go. Then I added, so nobody got the wrong idea, 'I'm talking about food here!'", y: 2021 }
+  - { t: "I'm grateful I was blessed with no fear of ghosts. Three years later I wrote that it frees me and opens up a lot of opportunities. The ghosts have not commented.", y: 2021 }
+  - { t: "I looked out of the window and the sun was so beautiful. It's 150 million kilometres away, and the energy coming off it is still that strong. I've never had that kind of reach.", y: 2021 }
+  - { t: "I'm grateful to the farmers who grow Bali Kintamani for me to sip in the morning. A month later I was grateful for Ethiopian Yirgacheffe, from thousands of kilometres away. My gratitude travels well. It goes wherever the beans go.", y: 2021 }
+  - { t: "I'm grateful that I own a delicious pen. Muji. I know 'delicious' is the wrong word for a pen. I've kept it anyway.", y: 2021 }
+  - { t: "I'm grateful for Stephen King's novella *Elevation*. It was short, kind of sweet, and kept me company for a night. That's all I ask of a book, or of a guest.", y: 2021 }
+  - { t: "I owe my love of reading to Akira Toriyama and *Dragon Ball*. I used to buy the comics at Gramedia in Jakarta. I was three, I wrote. How amazing was that? I still can't explain how a three-year-old paid.", y: 2021 }
   - { t: "I finally fixed the car. From now on I park far away from the tree, which is the closest I come to learning a lesson.", y: 2021 }
+  - { t: "I'm grateful I had no cellphone as a kid. It forced me to kill boredom by reading books. Boredom never stood a chance.", y: 2021 }
+  - { t: "I know it's ridiculously silly to base my life on a comic book. But I like it. The comic is *One Punch Man*, and the plan was a hundred push-ups. I'll leave it there.", y: 2021 }
+  - { t: "I had delicious chocolate jam with tea and remembered how badly, as a kid, I wanted chocolate jam and peanut butter. One down.", y: 2021 }
+  - { t: "I'm grateful I have time to play games, even at this kind of age. I wrote it as if I were 90.", y: 2021 }
+  - { t: "I'm grateful there are no meetings today. Eight hours of work, straight. How amazing is that? I wrote this at the start of the day, which is the only time it's ever true.", y: 2021 }
+  - { t: "I'm grateful I don't take myself too seriously. I'm just an amoeba on earth. I wrote this in a journal that I now quote on my own website, so make of that what you will.", y: 2021 }
+  - { t: "The water from our well started to smell foul, possibly because of a rat carcass, and there was a ruckus. I wrote it down under things I'm grateful for, which tells you how I felt about the tap.", y: 2021 }
+  - { t: "I have a running space on the second floor, so I can run indoors and outdoors. How amazing was that? I'll admit the outdoors is bigger.", y: 2021 }
+  - { t: "One answer to 'How can you make today more fun?': wear shorts and pants. I'm still not sure if I meant at the same time.", y: 2021 }
+  - { t: "I'm grateful for Universal Rental VCD, where I kept going back to rent weird and strange movies. I like to think they kept the weird ones for me.", y: 2021 }
+  - { t: "My hand is quite dexterous. It can dance, and dance really well, on top of my keyboard. I typed 'my and', so maybe not that well.", y: 2022 }
+  - { t: "'There is no more fatal blunderer than thou who thin the greater part of his wallet through keyboard prototyping.' Henry David Thocc. I made him up, but he has a point.", y: 2022 }
+  - { t: "The keyboard weighs 4.65 kilograms. It's hard to move around the desk, and I break into a cold sweat putting it on the keyboard tray. I don't dare. I own a keyboard I'm afraid of.", y: 2022 }
+  - { t: "In one day I fixed the broken iPad, got a haircut and cleaned my car. A lot of progress, I wrote, on hygiene. I also found my wallet, so I counted it as a win, though technically it was a loss reversed.", y: 2022 }
+  - { t: "An idea for a T-shirt: STOP PUTTING FOOD IN FRONT OF ME! I haven't made it. I'd wear it to every meal.", y: 2022 }
+  - { t: "After my first marathon, a note for next time: if I run 42 kilometres, there will be chafing around my boxers. Apply Vaseline there. I wrote it as a lesson. It had been a lesson.", y: 2022 }
+  - { t: "I can still play PlayStation with my friends. And still win. Mbuehehehehe. I can't translate that, but I stand by it.", y: 2022 }
+  - { t: "All this productivity stuff is really deceptive. Take the reMarkable. You don't need it. Pen and paper is all you need. Nothing beats paper, I wrote, in a text file.", y: 2022 }
+  - { t: "Why is there a wine variant of coffee? I asked in September 2022, and I'm still waiting for the coffee people to explain themselves.", y: 2022 }
+  - { t: "It's quite fun to let luck decide what I do next. I have an app called Tiny Decisions that does it for me. I'd tell you how often I listen to it, but I'd have to ask it first.", y: 2022 }
+  - { t: "January 2022: four keyboards would be enough, six would be too many. February: 'Keyboard. I have too many of them.' Nine days later: 'I don't have that much keyboard anymore. How good is that?' By May I'd reached the end game. I believed it, which is the whole point of an end game.", y: 2022 }
+  - { t: "I learned that possessions won't make me happy; experiences will. The next sentence was about keyboards.", y: 2022 }
+  - { t: "In terms of process, it was a ridiculously bad week. In terms of results, it wasn't that bad. Most of my life has been lived in that exact gap.", y: 2022 }
+  - { t: "One day I felt extremely, extremely sleepy from 13:30 to 14:15, and then it passed and I felt ridiculously fresh. 'What's going on here?' I asked. It's called lunch.", y: 2022 }
+  - { t: "A rule from 2022: no coffee after 10 AM, because it isn't worth destroying my sleep. The rule is still in force, in the sense that it exists.", y: 2022 }
+  - { t: "I don't have to think about what to wear to the office. Uniqlo does all the heavy lifting. I just carry it.", y: 2022 }
+  - { t: "I don't have to carry a key when I leave the house. From the gate to the door, it's all fingerprints. I lose fewer keys and, so far, no fingers.", y: 2022 }
+  - { t: "I woke at 4:20 to a rooster next door, and called it 'the gift of solitude.' I'm not sure what the rooster would call it.", y: 2022 }
   - { t: "I've introduced a no-more-keycaps policy. It's a simple rule: work with what you already have. I wrote it down so I'd have something to point at when I'm weak.", y: 2022 }
+  - { t: "I arrived in Yogyakarta at 3 AM and decided to walk from Tugu Station to Kilometre Zero. It's safe and nice to walk, I noted. At 3 AM it's also mostly yours.", y: 2022 }
+  - { t: "Jalan Kusbini, with its huge trees, is one of my favourite streets in Yogyakarta. It also has jagung bakar, which may be the actual reason.", y: 2022 }
+  - { t: "The colourful tissue box in front of me reminded me of the colourful Macs I first saw in 2001, after we moved from Papua to Malang. I was nostalgic about a tissue box. That's where we are.", y: 2022 }
+  - { t: "In 2004, as a student, I read about Dilmah tea in *Chip* magazine and assumed it was mythical, something I'd never get to taste. Now I have constant access to good coffee and tea. The myth lives in the cupboard.", y: 2022 }
+  - { t: "Mie Godhok Gandok is mega delicious, especially with mushroom topping. 'Mega' is a word I only use for noodles.", y: 2022 }
+  - { t: "Two restaurant reviews from September 2022, in full. Bakso prasmanan near Alun-Alun Kidul: 'Cheap. Delicious.' The Dandang: 'Cheap. Delicious.' I'm consistent, if nothing else.", y: 2022 }
+  - { t: "I found time to watch *Dune*. It was ridiculously good. I love it. My review was shorter than the opening credits.", y: 2022 }
+  - { t: "Nadin Amizah: great songs, great lyrics, and fun to run to as well. I don't think she wrote them for running. I run quite slowly, so it works.", y: 2022 }
+  - { t: "'Walking is ridiculously powerful.' That's the whole entry. It's one of the few things I've written that never needed a second draft.", y: 2022 }
+  - { t: "Safe trip to Jakarta. Boarding a plane always scares me, but I was happy that 'we' got through it. 'We' being everyone on the plane, none of whom knew how much I was helping.", y: 2022 }
+  - { t: "The train is ridiculously comfortable compared with a couple of years ago. It's the only part of my life that has improved on schedule.", y: 2022 }
+  - { t: "I spent hours deciding which iPhone to buy. 'This is silly and stupid,' I wrote, which did not speed things up.", y: 2022 }
+  - { t: "Selling stuff is ridiculously liberating, I wrote. I should keep doing it. It's the one kind of shopping I've never regretted.", y: 2022 }
+  - { t: "I own a bicycle. I got it by trading my treadmill, and it's one of the best trades I've ever made. The treadmill and I had been seeing less of each other anyway.", y: 2022 }
+  - { t: "I wanted to use a new keyboard switch to write something long. Instead, I wrote 'Clickiezzzz. Feel so good.' That was the long thing.", y: 2022 }
+  - { t: "I should have just run. My brain will do everything it can to stop me from running, and it's on me to get out of that. My brain is my main opponent, and it knows where I sleep.", y: 2022 }
+  - { t: "If 15 minutes is too short, 30 is boring and 60 is too much, try 23. I don't know why 23. It looked right, which is how I choose most numbers, and most fonts.", y: 2022 }
+  - { t: "My 25-year-old self is angry with my 20-year-old self, while my 35-year-old self beams proudly at him. Nobody asked my 30-year-old self, which is typical.", y: 2022 }
+  - { t: "To stay relaxed about my inbox, I imagine I'm a librarian. The emails are books. Most of them are overdue.", y: 2022 }
+  - { t: "Every legal document I've seen at an Indonesian notary or in a court record is typed in a monospace font. The law here is serious and binding, and set as if someone might still need to fix it with Tipp-Ex.", y: 2022 }
+  - { t: "Once you're past 30 and your world is work and family, you start living your own Groundhog Day. The 6th of November 2023 can eerily mirror the 6th of November 2021. It isn't a complaint. I just read the calendar.", y: 2023 }
+  - { t: "I think I put too much pressure on myself to run five kilometres. What if I ran one every morning, and that's it? What if the key is frequency, not distance? Eight months later I was grateful for the chance to run one kilometre. One. And then back.", y: 2024 }
+  - { t: "From Thamrin to Senayan is peak Jakarta. So is PIK. Anywhere between those two poles, being a pedestrian is still sad.", y: 2024 }
+  - { t: "GBK at night is incredibly eclectic. GBK in the morning is incredibly calm. Run the forest part, skip the circle. That's my entire guide to Jakarta.", y: 2024 }
+  - { t: "How do you change your appearance without anyone noticing? A tattoo is one answer, but I wanted something non-permanent. I still haven't found it, which suggests it's working.", y: 2024 }
+  - { t: "Remember: good but completed is better than great but incomplete. I wrote that in July 2024. This list is my attempt.", y: 2024 }
   - { t: "Clean water is right there. I turn a handle and it comes out cold, hot or neither, as if this were normal. My ancestors walked a long way for a single bucket of it. I try to remember that, usually while it's running.", y: 2024 }
+  - { t: "I watched *Longlegs*. Oh, Nicolas Cage. Never changes. 'Hahahahhahaha,' I wrote, and then, 'Weirdest movie I've seen in years.' Both reviews stand.", y: 2024 }
+  - { t: "I have AMAZING coffee. At home. At the office. Like, what the bloody hell. I'm not sure who I was angry with. Possibly the coffee, for being so good.", y: 2024 }
+  - { t: "I'm grateful for the trees at Gadjah Mada University. I run under them most mornings. They've never once asked how far.", y: 2024 }
+  - { t: "I'm grateful for clean toilets. The world I live in gives me a really comfortable place to do my daily 'business'. The quotation marks are mine. I was being discreet.", y: 2024 }
+  - { t: "With all my devices and an AirTag, Apple's Find My is really helpful for finding things that slip away. Things slip away from me a lot. Further down this list, an Apple Pencil.", y: 2024 }
   - { t: "I've decided the measure of a good driver is whether the passenger can fall asleep. By that standard I'm excellent, though I've never been sure if it's the driving or the conversation.", y: 2024 }
+  - { t: "I took the faux leather covers off our Nissan March, and now it has its original seats back. It feels like a new car, if a new car were an old one.", y: 2024 }
+  - { t: "I need to improve my sleep game. It affects my game. I could be world class at sleeping. Few people can say that about anything, and I practise every night.", y: 2024 }
+  - { t: "Thank you, Efek Rumah Kaca, for *Sinestesia*. Thank you Adrian, Cholil and... some other guy I can't remember. I'm really bad at remembering names.", y: 2024 }
+  - { t: "The square in front of the palace is one of the barest you'll ever see. No fountain, no paving, no garden, nothing, apart from two trees in the middle. It's been minimalist for centuries.", y: 2024 }
+  - { t: "During the pandemic I had too much time on my own and ended up with a bajillion mechanical keyboards. It was a really strange time. The keyboards would say the same about me.", y: 2024 }
+  - { t: "Lost my Apple Pencil again. Like, what the bloody hell. The important word is 'again'.", y: 2025 }
+  - { t: "It's surprisingly easy to work alone in the car at UGM. Why is that, though? I didn't answer. I was working.", y: 2025 }
+  - { t: "The Treaty of Giyanti might be the best thing that ever happened to Yogyakarta. Mountains and sea, and a palace in the middle of town.", y: 2025 }
+  - { t: "Polycarbonate Aquila. One of a kind. I'm kind of proud to own the only poly on the market. It's a keyboard. I should have said that first.", y: 2025 }
+  - { t: "I had to kill a rat that got trapped in the bin. That is just pain. For both of us, though only one of us wrote about it.", y: 2025 }
+  - { t: "I installed a Brio webcam. The image quality is EGGcellent. I'm glad I didn't break the bank, and I'm sorry about the pun, which is from the original.", y: 2025 }
+  - { t: "Thank you, Vivaldi, for such amazing music. *The Four Seasons* is bright, cheerful and optimistic. I think I've found my favourite classical composer. It took me most of my life and four seasons.", y: 2025 }
+  - { t: "A cat at the MRT, asleep standing up and drooling. Thank you for the chuckle. It was the most relatable thing I saw in Jakarta that week.", y: 2025 }
+  - { t: "I ran for just thirty minutes around the UGM block. Most people were working or studying, and there I was, enjoying my day. I forgot my AirPods, which I think was a good thing, though I'd like credit for it anyway.", y: 2025 }
   - { t: "After years of thought, I've arrived at a system: buy a LOT of good pants. That's the whole system. Right?", y: 2025 }
+  - { t: "We bought food from Pakde Bambang's Bakmi Godok. You have to say 'bihun only', or they'll mix it. I'm passing this on as a public service.", y: 2025 }
+  - { t: "I have a good principle about food: no food is worth queuing more than ten minutes for. I'm sure I've missed some excellent food. I'll never know, which is the point.", y: 2025 }
+  - { t: "Breakfast, some news that Liverpool had lost again (yay!), and a cup of coffee. I did nothing to earn it.", y: 2025 }
+  - { t: "Today's challenge, as recorded: 'Not running... and eat that ridiculously 2 jagung serut.' Ridiculously what, I don't know. Two of them, definitely.", y: 2025 }
+  - { t: "In the space where I log what I learned that day: 'Not learning anything. Hahahahhahaha.' I've rarely been so proud of a blank.", y: 2025 }
+  - { t: "One perk of living in Yogyakarta: driving from south to north in the morning, I can watch Merapi. Some days the sky is so clear it feels majestic. Some days I'm also watching the road.", y: 2025 }
+  - { t: "I ran this morning, even though I woke up late and my head came up with twenty reasons not to. Twenty. My head is very productive when it doesn't want to be.", y: 2025 }
+  - { t: "The system is working so far: I've done my daily run five days in a row, which is unheard of, I think? The question mark is the honest part.", y: 2025 }
+  - { t: "Delicious teh tarik at Kopicham Urban. The egg wasn't free-range and was a little too gooey, but overall it's a decent place. I'm a harsh critic of eggs and a soft touch for tea.", y: 2025 }
+  - { t: "Admin is not the part of running a company I love. My heart has had to make room.", y: 2025 }
+  - { t: "I learned to apply sealant, and the lesson behind it: before doing anything, watch fifteen minutes of YouTube. It's the most honest summary of my education.", y: 2025 }
   - { t: "My work setup is very good. Perfect, even, the best I've ever had. It could maybe use a few plants, which is what people say about rooms they have no intention of improving.", y: 2026 }

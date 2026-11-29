@@ -48,6 +48,9 @@
             {{ range .options }}<button type="button" data-verdict="{{ partial "smart.html" $.Params.ttol.verdict }}">{{ . }}</button>{{ end }}
         </div>
         <p class="ttol__verdict" aria-live="polite"></p>
+        {{- with hugo.Data.home.truths }}
+        <p class="ttol__more">There are <a href="{{ "true/" | relURL }}">{{ len . }} more where those came from</a>. None of them is a lie either.</p>
+        {{- end }}
     </div>
     {{ end }}
 </section>

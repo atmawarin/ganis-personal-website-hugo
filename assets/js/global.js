@@ -24,11 +24,6 @@ if (root.classList.contains("motion")) {
     });
   }, { rootMargin: "0px 0px 8% 0px" });
   document.querySelectorAll(ARRIVE).forEach((el) => arrive.observe(el));
-  // past the colophon: each item pops when it is well inside the screen, one at a time, not before
-  const tail = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); tail.unobserve(e.target); } });
-  }, { rootMargin: "0px 0px -12% 0px" });
-  document.querySelectorAll(".tail__item").forEach((el) => tail.observe(el));
   root.dataset.motionReady = "";
 }
 
@@ -466,16 +461,65 @@ for (const crawl of document.querySelectorAll("[data-crawl]")) {
   }
 }
 
-// past the colophon: the little counter shows how far down the list the reader is
+// past the colophon: the current item is the last one whose top has reached the line.
+// With motion, the items are sticky at that line, so only the current one is shown; the counter follows either way
 {
   const at = document.querySelector(".tail__at");
+  const list = document.querySelector(".tail__list");
   const items = [...document.querySelectorAll(".tail__item")];
-  if (at && items.length && "IntersectionObserver" in window) {
-    const seen = new Set();
-    const count = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) seen.add(e.target); });
-      at.textContent = items.reduce((n, el, k) => (seen.has(el) ? k + 1 : n), 0) || "";
-    }, { rootMargin: "0px 0px -40% 0px" });
-    items.forEach((el) => count.observe(el));
+  if (at && list && items.length) {
+    let cur = -1, ticking = false;
+    const update = () => {
+      ticking = false;
+      const stage = root.classList.contains("motion");
+      const line = stage ? parseFloat(getComputedStyle(items[0]).top) + 1 : innerHeight * 0.6;
+      // tops never go down the list, so a binary search finds the last one at or above the line
+      let lo = 0, hi = items.length - 1, n = -1;
+      while (lo <= hi) {
+        const mid = (lo + hi) >> 1;
+        if (items[mid].getBoundingClientRect().top <= line) { n = mid; lo = mid + 1; } else hi = mid - 1;
+      }
+      // nothing shows until the list has been scrolled into; past its end, the last one scrolls away with the page
+      if (n === cur) return;
+      if (cur >= 0) items[cur].classList.remove("is-on");
+      items.forEach((el, k) => el.classList.toggle("is-past", k < n));
+      if (n >= 0) items[n].classList.add("is-on");
+      cur = n;
+      at.textContent = n >= 0 ? n + 1 : "";
+    };
+    const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    addEventListener("scroll", ask, { passive: true });
+    addEventListener("resize", ask);
+    // a sticky item sits where the stack is, not where it falls in the list, so the browser can't scroll to it:
+    // place(k) is the scroll position that makes item k the current one
+    const stage = () => root.classList.contains("motion");
+    const place = (k) => list.getBoundingClientRect().top + scrollY + parseFloat(getComputedStyle(list).paddingTop)
+      + k * items[0].getBoundingClientRect().height - parseFloat(getComputedStyle(items[0]).top) + 2;
+    const go = (k) => { scrollTo({ top: place(k), behavior: "instant" }); update(); };
+    const jump = () => {
+      const m = /^#true-(\d+)$/.exec(location.hash);
+      if (m && stage()) go(Math.min(+m[1], items.length) - 1);
+    };
+    addEventListener("hashchange", jump);
+    // Tab into a hidden item: bring it on, so the focus ring is never on an invisible link
+    list.addEventListener("focusin", (e) => {
+      const k = items.indexOf(e.target.closest(".tail__item"));
+      if (stage() && k >= 0 && k !== cur) go(k);
+    });
+    // Space and Page Down move one item, not a screenful; outside the list they scroll as usual
+    addEventListener("keydown", (e) => {
+      if (!stage() || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.target.closest && e.target.closest("input, textarea, select, button, [contenteditable]")) return;
+      const back = e.key === "PageUp" || (e.key === " " && e.shiftKey);
+      if (!back && e.key !== "PageDown" && e.key !== " ") return;
+      // above the list, a press that would carry the reader past number 1 lands on number 1 instead
+      if (cur < 0 && (back || items[0].getBoundingClientRect().top > innerHeight)) return;
+      const k = cur + (back ? -1 : 1);
+      if (k < 0 || k >= items.length) return;
+      e.preventDefault();
+      go(k);
+    });
+    jump();
+    update();
   }
 }

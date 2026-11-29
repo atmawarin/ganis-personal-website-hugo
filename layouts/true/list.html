@@ -1,0 +1,19 @@
+{{ define "bodyclass" }}page page--true{{ end }}
+{{ define "main" }}
+{{- with hugo.Data.home.truths }}
+<section class="tail tail--page" aria-labelledby="tail-h">
+    <header class="tail__head">
+        <p class="slug">One at a time</p>
+        <h1 class="tail__h" id="tail-h">{{ $.Title }}</h1>
+        <p class="tail__dek">{{ len . }} so far. Keep scrolling and they come to you, or <a href="#end">skip to the end</a>.</p>
+    </header>
+    <ol class="tail__list">
+        {{- range $i, $t := . }}
+        <li class="tail__item" id="true-{{ add $i 1 }}"><a class="tail__no" href="#true-{{ add $i 1 }}" aria-label="Link to number {{ add $i 1 }}">{{ add $i 1 }}</a>{{ if reflect.IsMap $t }}<p>{{ $t.t | markdownify }}</p><span class="tail__year">{{ $t.y }}</span>{{ else }}<p>{{ $t | markdownify }}</p>{{ end }}</li>
+        {{- end }}
+    </ol>
+    <p class="tail__end" id="end">That&rsquo;s all {{ len . }}, for now. <a href="#top">Back to the top&nbsp;↑</a> or <a href="{{ "articles/" | relURL }}">read the essays&nbsp;→</a></p>
+    <p class="tail__count" aria-hidden="true"><span class="tail__at"></span> / {{ len . }}</p>
+</section>
+{{- end }}
+{{ end }}

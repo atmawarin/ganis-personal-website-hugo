@@ -26,7 +26,7 @@
     <p class="title-block__dek">{{ with site.GetPage "/reading" }}{{ .Params.description }}{{ end }} A <span class="shelf-star">★</span> marks a favourite.</p>
     <div class="shelf-tools" hidden>
         <button type="button" class="shelf-btn" data-act="favs" aria-pressed="false" aria-keyshortcuts="F">Show my favourites <kbd>F</kbd></button>
-        <button type="button" class="shelf-btn" data-act="pick" aria-keyshortcuts="N">Stamp me a favourite <kbd>N</kbd></button>
+        <button type="button" class="shelf-btn" data-act="pick" aria-keyshortcuts="N">Pick a favourite for me <kbd>N</kbd></button>
         <span class="shelf-tally" aria-live="polite" data-tally="★ {{ $favs }} / {{ len $books }}"></span>
     </div>
 </section>

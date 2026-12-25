@@ -328,6 +328,8 @@ if (shelf) {
   const favs = (on) => {
     document.body.classList.toggle("favs-on", on);
     favBtn.setAttribute("aria-pressed", String(on));
+    favBtn.firstChild.textContent = on ? "Show every book " : "Show my favourites ";
+    filter(subject);
     clearTimeout(tallyTimer);
     tally.classList.remove("is-on");
     tally.textContent = "";
@@ -341,21 +343,28 @@ if (shelf) {
 
   // subjects: a plain in-page filter, no new URLs
   const subjects = [...document.querySelectorAll(".shelf-subjects button")];
+  const total = document.querySelector(".shelf-head .slug");
+  const all = total.textContent;
+  let subject = "";
   const filter = (cat) => {
+    subject = cat;
+    const onlyFavs = document.body.classList.contains("favs-on");
     subjects.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === cat)));
-    rows.forEach((r) => (r.hidden = !!cat && r.dataset.cat !== cat));
+    rows.forEach((r) => (r.hidden = (!!cat && r.dataset.cat !== cat) || (onlyFavs && r.dataset.favs === "0")));
     cards.forEach((c) => {
       const list = c.querySelectorAll(".row");
-      c.hidden = !!cat && (!list.length || [...list].every((r) => r.hidden));
+      c.hidden = (!!cat || onlyFavs) && (!list.length || [...list].every((r) => r.hidden));
       counter(c);
     });
     document.querySelectorAll(".shelf-rail__year").forEach((a) => {
-      const off = !!cat && document.querySelector(a.getAttribute("href")).hidden;
+      const off = (!!cat || onlyFavs) && document.querySelector(a.getAttribute("href")).hidden;
       if (off) { a.setAttribute("aria-disabled", "true"); a.tabIndex = -1; }
       else { a.removeAttribute("aria-disabled"); a.removeAttribute("tabindex"); }
     });
     const shown = rows.filter((r) => !r.hidden).length;
-    count.textContent = cat ? `${shown} of ${rows.length} books` : "";
+    const some = cat || onlyFavs;
+    count.textContent = some ? `${shown} of ${rows.length} books` : "";
+    total.textContent = some ? `Reading · ${shown} of ${rows.length} books` : all;
     rove(toggles()[0]);
   };
   subjects.forEach((b) => b.addEventListener("click", () => filter(b.dataset.cat)));
@@ -378,7 +387,7 @@ if (shelf) {
       addEventListener("scrollend", once, { once: true });
       setTimeout(once, 900);
     }
-    pickBtn.textContent = "Stamp another ";
+    pickBtn.textContent = "Pick another ";
     pickBtn.insertAdjacentHTML("beforeend", "<kbd>N</kbd>");
   };
   pickBtn.addEventListener("click", pick);
@@ -387,7 +396,7 @@ if (shelf) {
   const arrive = () => {
     const row = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (!row || !row.classList.contains("row")) return;
-    if (row.hidden) filter("");
+    if (row.hidden) { if (document.body.classList.contains("favs-on")) favs(false); filter(""); }
     open(row, true, { animate: false });
     rove(row.querySelector(".row__toggle"));
     row.scrollIntoView({ block: "center" });

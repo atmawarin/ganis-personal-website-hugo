@@ -42,6 +42,8 @@ Written in his voice from facts already on the site or in his own keyboard notes
 | /running/, volcano-run-2020 | Km 5 to 10: mist |
 | /running/, waduk-sermo-2019 | From km 15: cramps |
 | /running/, adi-sutjipto-obstacle-run-2019 | Mud and barbed wire, start to finish |
+| /reading/, buttons | Show my favourites / Show every book. Pick a favourite for me / Pick another (was: Stamp me a favourite). |
+| End of Indonesian essays | Baca berikutnya. Atau salah satu dari ini. Buku di esai ini. |
 | Keyboards, appendix | The whole database, highest score first. The score is out of 30, because sound counts double. Each board gets one sentence, which is more than some of them got at the time. |
 | Foot of /articles/ | The books behind the essays. Open one to see which essay it ended up in. |
 | Foot of /reading/ | Shorter than a book. One at a time. |

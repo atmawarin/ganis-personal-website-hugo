@@ -1,6 +1,7 @@
 {{- /* The books an essay mentions, from data/shelf.yaml read backwards. */ -}}
 {{- $me := .File.ContentBaseName }}{{ $books := slice }}
 {{- range $book, $links := hugo.Data.shelf }}{{ range $links }}{{ if eq .essay $me }}{{ with site.GetPage (printf "/reading/%s" $book) }}{{ $books = $books | append . }}{{ end }}{{ end }}{{ end }}{{ end }}
+{{- $en := eq .Params.lang_code "en" }}
 {{- with $books }}
-<p class="essay-books"><span class="slug">Books in this essay</span> {{ range $i, $b := . }}{{ if $i }}, {{ end }}<a href="{{ "reading/" | relURL }}#{{ $b.File.ContentBaseName | anchorize }}"><cite>{{ partial "shelf-title.html" $b }}</cite></a>{{ end }}</p>
+<p class="essay-books"><span class="slug">{{ if $en }}Books in this essay{{ else }}Buku di esai ini{{ end }}</span> {{ range $i, $b := . }}{{ if $i }}, {{ end }}<a href="{{ "reading/" | relURL }}#{{ $b.File.ContentBaseName | anchorize }}"><cite>{{ partial "shelf-title.html" $b }}</cite></a>{{ end }}</p>
 {{- end }}

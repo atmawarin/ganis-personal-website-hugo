@@ -329,7 +329,10 @@ main > * { width: min(100% - 2 * var(--gutter), var(--wide) - 2 * var(--gutter))
 .tail--page.is-list .tail__head { display: contents; }
 .tail--page.is-list .tail__head > * { max-width: 36rem; margin-left: auto; margin-right: auto; }
 .tail--page.is-list .tail__years { position: sticky; top: 0; z-index: 2; padding: 4px 0; background: var(--paper); }
-.tail--page.is-list .tail__item { scroll-margin-top: 72px; }
+.tail--page.is-list .tail__item { scroll-margin-top: 88px; display: grid; grid-template-columns: 3rem minmax(0, 1fr); padding: 14px 0; }
+.tail--page.is-list .tail__no { font-size: 1.1rem; line-height: 1.6; margin: 0; }
+.tail--page.is-list .tail__item p { font-size: 1.1rem; line-height: 1.45; }
+.tail--page.is-list .tail__year { grid-column: 2; margin-top: 4px; }
 .tail--page:is(.is-list, .is-top) .tail__count { visibility: hidden; }
 .tail__another { margin: -6px -12px -6px 10px; padding: 0 14px; min-height: 40px; border: 0; border-left: 1px solid var(--rule); background: none; color: var(--red); font: inherit; letter-spacing: inherit; cursor: pointer; }
 .tail__another[hidden] { display: none; }
@@ -560,6 +563,7 @@ main > * { width: min(100% - 2 * var(--gutter), var(--wide) - 2 * var(--gutter))
 .shelf-head { padding-bottom: 12px; }
 .shelf-star { color: var(--red); }
 kbd { font-family: var(--f-mono); font-size: 0.72em; font-weight: 500; padding: 1px 5px; border: 1px solid currentColor; border-radius: 3px; line-height: 1.2; }
+@media (hover: none) { .is-enhanced .card .card__roller::after { content: none; } }
 @media (hover: none) { .shelf-tools kbd, .card__stamp kbd { display: none; } }
 .shelf-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 18px; }
 .shelf-btn {
@@ -709,10 +713,11 @@ kbd { font-family: var(--f-mono); font-size: 0.72em; font-weight: 500; padding: 
   .row__title { font-size: 1.16rem; }
   /* the card already says the year; the column only appears to be stamped */
   .is-enhanced .row { min-height: 0; }
+  /* no pocket on a phone: there is no hover to pull the cover out of it */
+  .row__pocket::after { content: none; }
+  .is-enhanced .row__pocket img, .row__pocket img { position: static; transform: none; width: 54px; margin-top: 4px; }
   .is-enhanced .row:not(.is-open, .is-stamped) .row__date { display: none; }
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .row__pocket::after { background: #efe8da; } }
-:root[data-theme="dark"] .row__pocket::after { background: #efe8da; }
 @media (prefers-reduced-motion: reduce) { .stamp, .shelf-tally.is-on::before { animation: none; } }
 
 /* ---------- running ---------- */

@@ -7,6 +7,7 @@ date: 2026-10-02
 tags: ["life", "design"]
 style: "pintori"
 lang_code: "en"
+appendix: "keyboards"
 image: "images/og/seventy-one-keyboards.png"
 ---
 

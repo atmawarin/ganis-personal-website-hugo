@@ -12,12 +12,19 @@
 {{- $cats := slice }}{{ range $books }}{{ range .Params.categories }}{{ $cats = $cats | append . }}{{ end }}{{ end }}
 {{- $cats = $cats | uniq | sort }}
 {{- $seen := 0 }}
+{{- /* who else is on the shelf by the same hand, and one favourite per subject to point at */ -}}
+{{- $byAuthor := dict }}{{ $favsIn := dict }}{{ $allIn := dict }}
+{{- range $b := $books }}
+    {{- range split (replaceRE ` *(&| and ) *` ", " ($b.Params.authors | default "")) ", " }}{{ with strings.TrimSpace . }}{{ $byAuthor = merge $byAuthor (dict . ((index $byAuthor . | default slice) | append $b)) }}{{ end }}{{ end }}
+    {{- with $b.Params.categories }}{{ $c := index . 0 }}{{ $allIn = merge $allIn (dict $c ((index $allIn $c | default slice) | append $b)) }}{{ end }}
+    {{- if findRE "⭐" $b.Title 1 }}{{ with $b.Params.categories }}{{ $c := index . 0 }}{{ $favsIn = merge $favsIn (dict $c ((index $favsIn $c | default slice) | append $b)) }}{{ end }}{{ end }}
+{{- end }}
 
 <section class="title-block shelf-head">
     <p class="slug">Reading · {{ len $books }} books</p>
     <h1 class="title-block__h">The shelf</h1>
     <p class="title-block__dek">{{ with site.GetPage "/reading" }}{{ .Params.description }}{{ end }} A <span class="shelf-star">★</span> marks a favourite.</p>
-    <p class="shelf-hint slug" hidden>Touch a row · drag a year down its card · <kbd>F</kbd> favourites · <kbd>N</kbd> a favourite for me · <kbd>S</kbd> stamp the year</p>
+    <p class="shelf-hint slug" hidden>Open a book · drag a year down its card · <kbd>F</kbd> favourites · <kbd>N</kbd> a favourite for me · <kbd>S</kbd> stamp the year</p>
     <div class="shelf-tools" hidden>
         <button type="button" class="shelf-btn" data-act="favs" aria-pressed="false" aria-keyshortcuts="F">Show my favourites <kbd>F</kbd></button>
         <button type="button" class="shelf-btn" data-act="pick" aria-keyshortcuts="N">Stamp me a favourite <kbd>N</kbd></button>
@@ -80,6 +87,7 @@
                         <p class="row__line{{ if $quote }} row__line--quote{{ end }}"{{ if $isID }} lang="id"{{ end }}>{{ $lead }}{{ with $rest }}<span class="row__more">{{ . }}</span>{{ end }}</p>
                         {{- end }}
                         {{- with $sub }}<p class="row__sub">{{ . }}</p>{{ end }}
+                        {{ partial "shelf-back.html" (dict "book" . "stars" $stars "reading" $reading "byAuthor" $byAuthor "favsIn" $favsIn "allIn" $allIn "i" $seen) }}
                     </div>
                     <div class="row__date"><span class="row__y">{{ $y }}</span>{{ if $reading }} <span class="row__status">reading</span>{{ end }}<span class="row__ink" aria-hidden="true"></span></div>
                     <div class="row__pocket">

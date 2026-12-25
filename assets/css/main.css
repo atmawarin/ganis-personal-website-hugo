@@ -530,6 +530,7 @@ main > * { width: min(100% - 2 * var(--gutter), var(--wide) - 2 * var(--gutter))
 .shelf-star { color: var(--red); }
 .shelf-hint { margin-top: 18px; text-transform: none; letter-spacing: 0.04em; }
 kbd { font-family: var(--f-mono); font-size: 0.72em; font-weight: 500; padding: 1px 5px; border: 1px solid currentColor; border-radius: 3px; line-height: 1.2; }
+@media (hover: none) { .shelf-hint, .shelf-tools kbd, .card__stamp kbd { display: none; } }
 .shelf-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 18px; }
 .shelf-btn {
   font-family: var(--f-mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase;
@@ -637,6 +638,18 @@ kbd { font-family: var(--f-mono); font-size: 0.72em; font-weight: 500; padding: 
 .row.is-stamped .row__ink::before { opacity: 0; }
 .row.is-open { min-height: 150px; }
 .row.is-preview, .row.is-open { z-index: 3; }
+
+/* closed, a row shows one line; opened, the whole line and the back of the card */
+.is-enhanced .row:not(.is-open) .row__line { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden; }
+.is-enhanced .row:not(.is-open) .row__back { display: none; }
+.row__toggle::after { content: "+"; display: inline-block; margin-left: 8px; font-family: var(--f-mono); font-style: normal; font-weight: 500; font-size: 0.9rem; color: var(--red); }
+.is-open .row__toggle::after { content: "\2212"; }
+.row__back { margin-top: 14px; padding-left: 16px; border-left: 2px solid var(--stamp); max-width: 62ch; font-size: 1rem; }
+.row__verdict { margin: 0; font-family: var(--f-display); font-weight: 600; font-size: 1.1rem; }
+.row__ref { margin-top: 10px; }
+.row__said { margin: 0; color: var(--ink-2); }
+.row__go { margin: 6px 0 0; }
+.row__go a { display: inline-block; padding: 3px 0; }
 
 /* favourites pass: the red pen down the margin */
 .shelf-pen { position: absolute; left: calc(9.5rem + 10px); top: 0; bottom: 0; width: 2px; background: var(--stamp); transform: scaleY(0); transform-origin: top; pointer-events: none; z-index: 4; }

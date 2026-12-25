@@ -1,0 +1,503 @@
+# Browntosaurus, table "Keyboard", shared Airtable view, read 25 Dec 2026: 71 rows.
+# Names, layout, status and scores are the database's. `line` is one sentence per board,
+# drawn from Ganis's own note on that row. Prices and most lenders' names are left out on purpose.
+- slug: jaguar
+  name: "Jaguar"
+  kept: false
+  layout: "TKL"
+  score: 26
+  photo: true
+  owner: "Tsara"
+  line: "Near damn perfect keyboard sound, ridiculously heavy, and never mine."
+- slug: matrix-1-2og-alu
+  name: "Matrix 1.2OG Alu"
+  kept: false
+  layout: "TKL"
+  score: 26
+  photo: true
+  line: "Maybe the most handsome board I've ever held, with a PCB I reviewed as \"kinda shit\"."
+- slug: ai03-lunar
+  name: "AI03 Lunar"
+  kept: false
+  layout: ""
+  score: 24
+  photo: true
+  line: "I finally got to test Blue Alps on it, and the note ends \"I kinda want Lunar\" with five exclamation marks."
+- slug: alice-praxis
+  name: "Alice Praxis"
+  kept: false
+  layout: "Alice"
+  score: 24
+  photo: true
+  line: "Almost no weaknesses, so I complained about the underglow, asked who even uses underglow, and answered: me."
+- slug: ibm-model-f
+  name: "IBM Model F"
+  kept: false
+  layout: "Full Size"
+  score: 24
+  photo: true
+  line: "Rugged, I wrote, and had nothing to add."
+- slug: matrix-2-0-add
+  name: "Matrix 2.0 Add"
+  kept: false
+  layout: "TKL"
+  score: 24
+  photo: true
+  line: "Ridiculous build quality and a party going on underneath, but it types stiffer than its older sibling."
+- slug: sagittarius
+  name: "Sagittarius"
+  kept: true
+  layout: "Alice"
+  score: 24
+  photo: true
+  line: "About 3 kg, with a so-so sound that I solved by slapping in a Box Jade, and it should still be usable in ten years."
+- slug: alice-aquila-pc
+  name: "Alice Aquila PC"
+  kept: true
+  layout: "Alice"
+  score: 23
+  photo: true
+  line: "The only one its maker built in polycarbonate, and my best keyboard, whatever the 23 says."
+- slug: f1-8x
+  name: "F1 - 8X"
+  kept: false
+  layout: "TKL"
+  score: 23
+  photo: true
+  line: "The King of Bounce, with a sound so clean that I called it sterile."
+- slug: j-02
+  name: "J-02"
+  kept: false
+  layout: "60%"
+  score: 23
+  photo: true
+  owner: "Tsara"
+  line: "Very manly, the heaviest 60% of all time, and the second-best sounding board I'd tried."
+- slug: kfe-ce
+  name: "KFE CE"
+  kept: false
+  layout: "TKL"
+  score: 23
+  photo: true
+  line: "An excellent, excellent, excellent typing angle, and a weight that tips it bottom-up whenever you move it."
+- slug: meridian
+  name: "Meridian"
+  kept: false
+  layout: "Alice"
+  score: 23
+  photo: true
+  line: "A utilitarian Alice with no bullshit and no unnecessary buttons, which also makes it a little short on flair."
+- slug: spring
+  name: "Spring"
+  kept: false
+  layout: "Alice"
+  score: 23
+  photo: true
+  line: "It scored 23, the same as my favourite, and I didn't write down why."
+- slug: tgr-alice-polycarbonate
+  name: "TGR Alice Polycarbonate"
+  kept: false
+  layout: ""
+  score: 23
+  photo: true
+  line: "The granddad of all the Alices in the world, and it still holds up on finish and build."
+- slug: vertizon-wkl
+  name: "Vertizon WKL"
+  kept: false
+  layout: ""
+  score: 23
+  photo: true
+  line: "Maybe the best acrylic at the meetup, because it doesn't look like acrylic at all."
+- slug: alice-copper
+  name: "Alice Copper"
+  kept: true
+  layout: "Alice"
+  score: 22
+  photo: true
+  line: "Mother of Thocc, still here, still held together by slotted screws I complain about."
+- slug: ibm-model-m
+  name: "IBM Model M"
+  kept: false
+  layout: "Full Size"
+  score: 22
+  photo: true
+  line: "Keyboard alien, cockpit, no further explanation."
+- slug: tupe65
+  name: "Tupe65"
+  kept: false
+  layout: ""
+  score: 22
+  photo: true
+  line: "The wine colour is insane, and the sound is, again, not up my alley."
+- slug: alice-aquila
+  name: "Alice Aquila"
+  kept: false
+  layout: "Alice"
+  score: 21
+  photo: true
+  line: "My build notes list eight different plates to try, and exactly one has a tick."
+- slug: alice-kerf60
+  name: "Alice Kerf60"
+  kept: false
+  layout: "Alice"
+  score: 21
+  photo: true
+  line: "The unboxing was so good that I felt I still owed the maker money after paying."
+- slug: alice-project-element
+  name: "Alice Project Element"
+  kept: false
+  layout: "Alice"
+  score: 21
+  photo: true
+  line: "A plastic prototype so convincing that my wife thought it was aluminium."
+- slug: cendrawasih
+  name: "Cendrawasih"
+  kept: false
+  layout: "Alice"
+  score: 21
+  photo: true
+  line: "A classic Alice at a crazy cheap price, which makes it one of the friendliest boards for a newbie."
+- slug: mode-eighty
+  name: "Mode Eighty"
+  kept: false
+  layout: "TKL"
+  score: 21
+  photo: true
+  line: "It comes apart in under a minute and makes every switch sound the same, which I filed under both strengths and weaknesses."
+- slug: prophet
+  name: "Prophet"
+  kept: false
+  layout: "60%"
+  score: 21
+  photo: true
+  line: "Slim and light enough to carry to the office, in a blue I could only review as \"mmmuuaah!\""
+- slug: qk65
+  name: "QK65"
+  kept: false
+  layout: ""
+  score: 21
+  photo: true
+  line: "Quite good for the price, not the most usable, and I can see the allure anyway."
+- slug: ruland-strange-keyboard
+  name: "Ruland strange keyboard"
+  kept: false
+  layout: ""
+  score: 21
+  photo: true
+  line: "Filed under exactly that name, and really loud for a keyboard this smoll."
+- slug: thermal
+  name: "Thermal"
+  kept: false
+  layout: "60%"
+  score: 21
+  photo: true
+  line: "Bouncy, delicate and a little aristocratic, if that even makes sense."
+- slug: type60-prototype
+  name: "Type60 Prototype"
+  kept: false
+  layout: ""
+  score: 21
+  photo: true
+  line: "Striking in two tones, with great typography, and a sound that isn't up my alley."
+- slug: alice-samice
+  name: "Alice Samice"
+  kept: false
+  layout: "Alice"
+  score: 20
+  photo: true
+  line: "Very pretty, built twice, and the reason there's a note asking me to reprint my own logo and make it more centered."
+- slug: libra40
+  name: "Libra40"
+  kept: false
+  layout: "Alice"
+  score: 20
+  photo: true
+  line: "Small, incredibly cute, with a joystick on the end, and the first 40% I felt comfortable using."
+- slug: synthesis
+  name: "Synthesis"
+  kept: false
+  layout: ""
+  score: 20
+  photo: true
+  line: "The best combination of colour and keycaps, with no screws on top as the icing on the cake."
+- slug: zoo65
+  name: "Zoo65"
+  kept: false
+  layout: ""
+  score: 20
+  photo: true
+  line: "A foam board done right, in a green I called a stunner."
+- slug: alice-switch-couture
+  name: "Alice Switch Couture"
+  kept: false
+  layout: "Alice"
+  score: 19
+  photo: true
+  line: "No review, and one build note: \"Reinstall the stabs\"."
+- slug: bear65
+  name: "Bear65"
+  kept: false
+  layout: "Alice"
+  score: 19
+  photo: true
+  line: "Eight case screws, not a scuff on it, and better looking than it is in the photo."
+- slug: iron180
+  name: "Iron180"
+  kept: false
+  layout: "TKL"
+  score: 19
+  photo: true
+  line: "At 4.65 kg it gave me cold sweats just thinking about the keyboard tray."
+- slug: kohake
+  name: "Kohake"
+  kept: false
+  layout: ""
+  score: 19
+  photo: true
+  line: "Not that impressed: the top is plain, it's quite thicc, and the Jaguar has more character."
+- slug: shelby80
+  name: "Shelby80"
+  kept: false
+  layout: ""
+  score: 19
+  photo: true
+  line: "Quite impressive, and a magnet for fingerprints."
+- slug: eun60
+  name: "Eun60"
+  kept: false
+  layout: "Alice"
+  score: 18
+  photo: true
+  line: "Four photos and no words, which for me is restraint."
+- slug: freyr-tkl
+  name: "Freyr TKL"
+  kept: false
+  layout: "TKL"
+  score: 18
+  photo: true
+  line: "Cheap for an aluminium TKL, one hex screw for everything, and anodising slightly too shiny for me."
+- slug: kbd67-lite-v2-tiffany-wireless
+  name: "KBD67 Lite V2 Tiffany Wireless"
+  kept: false
+  layout: "65%"
+  score: 18
+  photo: true
+  line: "Same review as the first one, except this one was sold because I'd found the Geulis."
+- slug: lck75
+  name: "LCK75"
+  kept: false
+  layout: "75%"
+  score: 18
+  photo: true
+  line: "No review, just one unticked box telling me to rebuild it."
+- slug: roku
+  name: "Roku"
+  kept: false
+  layout: "60%"
+  score: 18
+  photo: true
+  line: "It looks like no other 60%, hides its screws even when you peek between the keycaps, and grows on you."
+- slug: unigo66
+  name: "Unigo66"
+  kept: false
+  layout: ""
+  score: 18
+  photo: true
+  line: "The note says \"Quite unique ano. I sont\" and stops there."
+- slug: alais-axiom
+  name: "Alais Axiom"
+  kept: false
+  layout: "Alice"
+  score: 17
+  photo: true
+  owner: "Tsara"
+  line: "The best-built acrylic board I've tried, and stiff in a way I said I couldn't put into words."
+- slug: alice-geulis
+  name: "Alice Geulis"
+  kept: false
+  layout: "Alice"
+  score: 17
+  photo: true
+  line: "Almost two months on one battery and still going, apart from a prototype bug you fix by taking the battery out."
+- slug: angel
+  name: "Angel"
+  kept: false
+  layout: "65%"
+  score: 17
+  photo: true
+  line: "Ridiculously bouncy, and that's the whole review."
+- slug: evolve-pc-prototype
+  name: "Evolve PC Prototype"
+  kept: false
+  layout: ""
+  score: 17
+  photo: true
+  line: "A side profile so unusual that my note calls it \"almost crazy like\"."
+- slug: kbd67lite-v1
+  name: "KBD67Lite V1"
+  kept: false
+  layout: "65%"
+  score: 17
+  photo: true
+  line: "Cheap as hell, too light, and so thocc that I spelled it with more c's than I can defend; the only photo I have is of its case."
+- slug: nibble-65
+  name: "Nibble 65%"
+  kept: false
+  layout: "65%"
+  score: 17
+  photo: true
+  line: "Cute, with a knob, a big OLED, and a red dot in my notes next to \"Fix the lead connection for OLED\"."
+- slug: topre-hhkb-professional
+  name: "Topre HHKB Professional"
+  kept: false
+  layout: "60%"
+  score: 17
+  photo: true
+  line: "The letters feel almost impossible to copy on any other kind of switch, and the spacebar is horrendous."
+- slug: tx-eo-87
+  name: "TX EO 87"
+  kept: false
+  layout: ""
+  score: 17
+  photo: true
+  line: "Shiny, curvy and stiff, in a polycarbonate unlike any other I've tried."
+- slug: alice-synthesis
+  name: "Alice Synthesis"
+  kept: false
+  layout: "Alice"
+  score: 16
+  photo: true
+  line: "A clean white top with no visible screws, sanded to stop the fingerprints, with mixed results."
+- slug: ikki68-aurora
+  name: "Ikki68 Aurora"
+  kept: false
+  layout: "65%"
+  score: 16
+  photo: true
+  line: "So many mounting options that I filed them under choice paralysis, and a sound I called timid."
+- slug: crystalis80
+  name: "Crystalis80"
+  kept: false
+  layout: "TKL"
+  score: 15
+  photo: true
+  line: "I bought it when I still liked TKLs, then moved to Alices, so the plan was to build it and sell it as soon as possible."
+- slug: dyzd40
+  name: "DYZD40"
+  kept: false
+  layout: "40%"
+  score: 15
+  photo: true
+  line: "The entire review: not as heavy as I thought."
+- slug: space65-cybervoyager
+  name: "Space65 Cybervoyager"
+  kept: false
+  layout: "65%"
+  score: 15
+  photo: true
+  line: "The best side lighting I've seen on a custom keyboard, attached to a typing feel I didn't enjoy."
+- slug: d43x
+  name: "D43X"
+  kept: false
+  layout: "40%"
+  score: 14
+  photo: true
+  line: "A really usable layout, and a port so blocked that I couldn't use it at all."
+- slug: sisir40
+  name: "Sisir40"
+  kept: false
+  layout: "40%"
+  score: 14
+  photo: true
+  line: "Gold is usually tacky and this gold is classy, but it has no feet and slides around like an eel."
+- slug: addon-numpad
+  name: "AddOn Numpad"
+  kept: true
+  layout: "Macro Pad"
+  score: 13
+  photo: true
+  line: "A layout that can seem like a meme and turned out to be really usable in real life."
+- slug: arisu
+  name: "Arisu +"
+  kept: false
+  layout: "Alice"
+  score: 13
+  photo: true
+  line: "Scored 13 and never mentioned again."
+- slug: gmmk-pro
+  name: "GMMK Pro"
+  kept: false
+  layout: "75%"
+  score: 13
+  photo: true
+  line: "Four photos, a score of 13, and not one word."
+- slug: grldtmk-43dx
+  name: "Grldtmk 43dx"
+  kept: false
+  layout: "40%"
+  score: 11
+  photo: true
+  line: "Incredibly cheap for a hotswap 40%, and my full analysis of the price was \"Bruh...\""
+- slug: murph-pad
+  name: "Murph Pad"
+  kept: false
+  layout: "Macro Pad"
+  score: 11
+  photo: true
+  line: "A cheap numpad with very bossy Box Jade switches and an OLED that refuses to turn on."
+- slug: tofu-60-e-yellow
+  name: "Tofu 60% E-Yellow"
+  kept: false
+  layout: "60%"
+  score: 11
+  photo: true
+  line: "The same Tofu in yellow, with the same review pasted under it."
+- slug: tofu-60-gray
+  name: "Tofu 60% Gray"
+  kept: false
+  layout: "60%"
+  score: 11
+  photo: true
+  line: "Cheap, solid, and full of sharp corners that a lot of people dislike and I kinda like."
+- slug: anne-pro-2
+  name: "Anne Pro 2"
+  kept: false
+  layout: "60%"
+  score: 10
+  photo: true
+  line: "Gateway to the drug, with a battery that lasted a week."
+- slug: mixipad
+  name: "Mixipad"
+  kept: false
+  layout: "Macro Pad"
+  score: 10
+  photo: true
+  line: "Nine keys and one note to self: \"Consider to put it in the office.\""
+- slug: rart45
+  name: "RART45"
+  kept: false
+  layout: "40%"
+  score: 10
+  photo: true
+  line: "No review, only a to-do list, and two of its three items are still marked red."
+- slug: vx64-lite-bluetooth
+  name: "VX64 Lite Bluetooth"
+  kept: false
+  layout: "65%"
+  score: 8
+  photo: true
+  line: "A worse Anne Pro, with arrow keys squeezed into a small layout, which I called cursed."
+- slug: hansel-3d-printed
+  name: "Hansel 3D-printed"
+  kept: false
+  layout: ""
+  score: 0
+  photo: true
+  line: "Never scored, with a note that says \"Flex your lateleds\" and nothing else."
+- slug: libra40-the-one-i-kept
+  name: "Libra40 (the one I kept)"
+  kept: true
+  layout: "Alice"
+  score: 0
+  photo: false
+  line: "Kept, never scored, and the only one in the database without a photo."

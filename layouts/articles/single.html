@@ -17,6 +17,9 @@
             <span>{{ .Date.Format "2 January 2006" }}</span>
             <span>{{ .ReadingTime }} {{ if $en }}min read{{ else }}menit baca{{ end }}</span>
             <span>{{ if $en }}English{{ else }}Bahasa Indonesia{{ end }}</span>
+            {{- if eq .Params.appendix "keyboards" }}
+            <span><a class="piece__jump" href="#the-seventy-one">Skip to all {{ len hugo.Data.keyboards }}&nbsp;↓</a></span>
+            {{- end }}
         </p>
     </header>
     {{ with .Params.cover }}
@@ -37,6 +40,7 @@
         </aside>
         {{ end }}
     </footer>
+    {{- if eq .Params.appendix "keyboards" }}{{ partial "keyboards.html" . }}{{ end }}
 </article>
 
 <section class="after-piece" aria-label="Keep reading">

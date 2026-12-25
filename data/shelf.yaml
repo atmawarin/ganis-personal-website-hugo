@@ -1,0 +1,45 @@
+# Which essays (and which true things) mention which book. Key: the file name in content/reading/.
+# `said` is copied word for word from that essay; tools/check-data.mjs fails the build if it isn't there.
+# `truth` is the opening words of a line in data/home.yaml. `page` is any other page on the site.
+good-to-great:
+  - { essay: super-power-bernama-buku, said: "Saya sudah membaca *Good to Great* tiga kali. Setiap kali ada insight yang dulu lewat begitu saja, dan saya jadi curiga dengan diri saya sendiri di pembacaan pertama." }
+  - { essay: the-best-of-jim-collins }
+built-to-last:
+  - { essay: the-best-of-jim-collins }
+the-effective-execute:
+  - { essay: the-best-of-jim-collins }
+  - { essay: sales-essentials-for-directors-a---q-a-guide }
+high-management-output:
+  - { essay: hal-terbaik-di-2018, said: "Mantan CEO Intel ini menulisnya tahun 1983, tapi isinya terasa seperti ditulis minggu lalu, untuk saya, dengan nada agak menegur." }
+  - { essay: well-gonna-be-okay-just-dont-go-full-mr-krabs-kay }
+the-obesity-code:
+  - { essay: super-power-bernama-buku, said: "Momentumnya balik, dan saya tidak punya penjelasan yang lebih ilmiah dari kata \"magically\"." }
+the-almanack-of-naval-ravikant:
+  - { essay: super-power-bernama-buku }
+atomic-habits:
+  - { essay: the-180-hours-tether-that-binds-everything-so-you-can-ignore-that-relentless-button-nudges, said: "He's right, and it works in both directions." }
+  - { essay: principle }
+the-hard-thing-about-hard-things:
+  - { essay: well-gonna-be-okay-just-dont-go-full-mr-krabs-kay, said: "There's a chapter about layoffs that I've read maybe five times." }
+the-5am-club:
+  - { essay: tidak-gagal-bangun-pagi, said: "Mungkin karena saya termakan janji manis Robin Sharma di 5 AM Book Club." }
+why-we-sleep:
+  - { essay: tidak-gagal-bangun-pagi, said: "Jadi ini lebih banyak soal biologi daripada soal disiplin." }
+what-i-am-talking-about:
+  - { essay: tidak-gagal-bangun-pagi, said: "Lari untuk mendapatkan kekosongan. Kedengarannya filosofis, tapi buat saya ini urusan praktis." }
+  - { page: /running, label: "Running" }
+the-complete-poems:
+  - { essay: tidak-gagal-bangun-pagi }
+the-subtile-art-of-not-giving-fck:
+  - { essay: principle, said: "Semua orang mau badan fit. Tidak semua orang mau bangun jam 5 pagi untuk lari di udara dingin." }
+nine-lies-about-work:
+  - { essay: memberikan-feedback-tips-untuk-team-lead }
+marcus-aurelius-meditations:
+  - { essay: silver-is-incompetence, said: "I've read Marcus Aurelius. I've also uninstalled *Mobile Legends* more times than I can count." }
+the-element-of-typographic-style:
+  - { page: /colophon, label: "Colophon", said: "The book that started this for me is Robert Bringhurst's *The Elements of Typographic Style*, which I'm not ashamed to say is about as close to a bible as I've got." }
+  - { truth: "The closest thing I have to a bible" }
+the-hitchhiker-guide-to-the-galaxy:
+  - { truth: "I finally finished *The Hitchhiker's Guide" }
+elevation:
+  - { truth: "I'm grateful for Stephen King's novella" }

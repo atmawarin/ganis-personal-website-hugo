@@ -1,0 +1,34 @@
+# Where a true thing has a longer version. `starts` is the opening words of exactly one line in
+# data/home.yaml (checked by tools/check-data.mjs). The truths themselves are never edited here.
+- { starts: "The closest thing I have to a bible", page: /colophon }
+- { starts: "At one point I had access to almost every", page: /articles/seventy-one-keyboards }
+- { starts: "I've finished two marathons", page: /articles/water-station }
+- { starts: "At two I was shipped from Papua", page: /articles/garnisun }
+- { starts: "When we got out of school early", page: /articles/and-by-our-hands-did-millions-of-her-fading-and-only-did-we-begin-to-think-then-mourn-for-ourselves }
+- { starts: "In the middle of the river where we swam", page: /articles/and-by-our-hands-did-millions-of-her-fading-and-only-did-we-begin-to-think-then-mourn-for-ourselves }
+- { starts: "One of my proudest achievements at the office", page: /articles/dwight-schrute-line-di-softwareseni }
+- { starts: "Things I learned in 2018: I tried to cook", page: /articles/hal-terbaik-di-2018 }
+- { starts: "In 2018 I set out to wake up at 4:30", page: /articles/hal-terbaik-di-2018 }
+- { starts: "I walked 2,364,213 steps", page: /articles/hal-terbaik-di-2018 }
+- { starts: "After a 10K at Adi Sutjipto", page: /running }
+- { starts: "According to the app, I wake up early", page: /articles/tidak-gagal-bangun-pagi }
+- { starts: "The first few months I tried waking up early", page: /articles/tidak-gagal-bangun-pagi }
+- { starts: "I once argued, in an essay, that books", page: /articles/super-power-bernama-buku }
+- { starts: "I finally finished *The Hitchhiker's Guide", page: /reading, hash: "#the-hitchhiker-guide-to-the-galaxy" }
+- { starts: "I nearly skipped the Volcano Run", page: /running }
+- { starts: "In 2019 I ran 179 times", page: /running }
+- { starts: "In my 2020 annual review", page: /articles/annual-review-2020-4-hal-yang-saya-pelajari }
+- { starts: "I'm grateful for Stephen King's novella", page: /reading, hash: "#elevation" }
+- { starts: "I'm grateful that I own a delicious pen", page: /articles/muji-notebook-uni-ball-signo-um-151 }
+- { starts: "'There is no more fatal blunderer", page: /articles/seventy-one-keyboards }
+- { starts: "The keyboard weighs 4.65 kilograms", page: /articles/seventy-one-keyboards, hash: "#kb-iron180" }
+- { starts: "After my first marathon, a note for next time", page: /articles/water-station }
+- { starts: "January 2022: four keyboards would be enough", page: /articles/seventy-one-keyboards }
+- { starts: "If 15 minutes is too short", page: /questions-and-ideas }
+- { starts: "My 25-year-old self is angry", page: /questions-and-ideas }
+- { starts: "To stay relaxed about my inbox", page: /questions-and-ideas }
+- { starts: "Every legal document I've seen", page: /questions-and-ideas }
+- { starts: "Once you're past 30 and your world", page: /articles/annual-review-2020-4-hal-yang-saya-pelajari }
+- { starts: "I'm grateful for the trees at Gadjah Mada", page: /running }
+- { starts: "During the pandemic I had too much time", page: /articles/seventy-one-keyboards }
+- { starts: "Polycarbonate Aquila", page: /articles/seventy-one-keyboards, hash: "#kb-alice-aquila-pc" }

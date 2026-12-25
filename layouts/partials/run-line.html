@@ -1,0 +1,8 @@
+{{- /* One race as a line, ten units to the kilometre: straight where it went well, wavy where it did not. */ -}}
+{{- $km := int .km }}{{ $from := -1 }}{{ $to := -1 }}{{ with .rough }}{{ $from = int (index . 0) }}{{ $to = int (index . 1) }}{{ end -}}
+{{- $d := "M0 12" }}{{ $ticks := "" }}
+{{- range $i := seq 0 (sub $km 1) }}
+    {{- if and (ge $i $from) (lt $i $to) (ge $from 0) }}{{ $d = printf "%sq2.5 -9 5 0q2.5 9 5 0" $d }}{{ else }}{{ $d = printf "%sh10" $d }}{{ end }}
+{{- end }}
+{{- range $i := seq 0 $km }}{{ $ticks = printf "%sM%d 20v%d" $ticks (mul $i 10) (cond (eq (mod $i 5) 0) 8 4) }}{{ end -}}
+<svg class="run-line" viewBox="0 0 {{ mul $km 10 }} 30" preserveAspectRatio="none" style="width: calc(100% * {{ $km }} / 42)" aria-hidden="true" focusable="false"><path class="run-line__ticks" d="{{ $ticks }}"/><path class="run-line__way" d="{{ $d }}"/></svg>

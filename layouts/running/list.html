@@ -5,28 +5,55 @@
     <h1 class="title-block__h">{{ .Title }}</h1>
     <p class="title-block__dek">{{ .Params.description }}</p>
 </section>
-<section class="block">
-    <div class="bignum">
-        <div><b>{{ printf "%.1f" $r.ytd_2026.km }}</b><span>km so far in {{ time.Format "2006" $r.as_of }}, over {{ $r.ytd_2026.runs }} runs</span></div>
-        <div><b>{{ printf "%.1f" $r.ytd_2025_same_period.km }}</b><span>km in the same stretch of {{ sub (int (time.Format "2006" $r.as_of)) 1 }}</span></div>
-        <div><b>{{ printf "%.0f" $r.best_year.km }}</b><span>km in {{ $r.best_year.year }}, my best year</span></div>
-        <div><b>1:02</b><span>best 10K, which I will now defend forever</span></div>
-    </div>
-    <p class="asof">As of <time datetime="{{ $r.as_of }}">{{ time.Format "2 Jan 2006" $r.as_of }}</time>, from the log.</p>
+
+<section class="block" aria-labelledby="years-h">
+    <h2 class="block__h" id="years-h"><span class="slug">The years, to scale</span></h2>
+    {{- $max := 1123.0 }}
+    <ol class="years">
+        {{- range $r.years }}
+        <li class="years__row{{ if .now }} is-now{{ end }}">
+            <span class="years__y">{{ .y }}</span>
+            <span class="years__track" aria-hidden="true"><span class="years__bar" style="width: calc(100% * {{ .km }} / {{ $max }})"></span>{{ with .journal }}<span class="years__claim" style="width: calc(100% * {{ sub . $r.best_year.km }} / {{ $max }})"></span>{{ end }}</span>
+            <span class="years__km">{{ printf "%.0f" .km }}&nbsp;km</span>
+            <span class="years__note">{{ partial "smart.html" .note }}.</span>
+        </li>
+        {{- end }}
+    </ol>
+    <p class="asof">As of <time datetime="{{ $r.as_of }}">{{ time.Format "2 January 2006" $r.as_of }}</time>. The missing years, and anything newer, are in <a href="/running/log/">the live log</a>.</p>
 </section>
-<section class="block">
+
+<section class="block run-split">
     <div class="prose run-prose">{{ .Content }}
         <a class="cta-line" href="/running/log/">See every run in the live log →</a>
     </div>
+    <aside class="run-aside" aria-label="More about running">
+        {{- with site.GetPage "/articles/water-station" }}{{ $s := index hugo.Data.styles .Params.style }}
+        <a class="run-aside__essay" href="{{ .RelPermalink }}">
+            <span class="slug">The long version</span>
+            <span class="run-aside__title" style="{{ partial "face.html" $s | safeCSS }}">{{ .Title }}</span>
+            <span class="run-aside__dek">{{ partial "smart.html" .Params.dek }}</span>
+        </a>
+        {{- end }}
+        <p class="slug run-aside__h">Also true, about running</p>
+        <ul class="run-aside__truths">
+        {{- $n := 0 }}{{ range $i, $t := hugo.Data.home.truths }}{{ $line := $t }}{{ if reflect.IsMap $t }}{{ $line = $t.t }}{{ end }}
+            {{- if or (hasPrefix $line "I'm grateful for the trees at Gadjah Mada") (hasPrefix $line "I should have just run") (hasPrefix $line "I've finished two marathons") }}
+            <li><p>{{ $line | markdownify }}</p><a href="{{ "true/" | relURL }}#true-{{ add $i 1 }}">No. {{ add $i 1 }} of the true things&nbsp;→</a></li>
+            {{- end }}{{ end }}
+        </ul>
+    </aside>
 </section>
-<section class="block">
-    <h2 class="block__h"><span class="slug">Race log</span></h2>
+
+<section class="block" aria-labelledby="races-h">
+    <h2 class="block__h" id="races-h"><span class="slug">Six races, drawn to scale</span></h2>
+    <p class="races__key">One tick is a kilometre. The full width is a marathon. Where the line goes wavy, so did I.</p>
     <ol class="races">
     {{ range .Pages.ByDate.Reverse }}
         <li class="race">
             <time class="race__date" datetime="{{ .Date.Format "2006-01" }}">{{ .Date.Format "Jan 2006" }}</time>
-            <p class="race__name">{{ .Title }}</p>
-            <span class="race__dist">{{ replaceRE `K$` " km" .Params.subtitle }}</span>
+            <h3 class="race__name">{{ .Title }}</h3>
+            <span class="race__dist">{{ .Params.km }} km</span>
+            <div class="race__way">{{ partial "run-line.html" .Params }}{{ with .Params.rough_note }}<p class="race__rough">{{ . }}</p>{{ end }}</div>
             <span class="race__where">{{ .Params.location }}</span>
             <div class="race__body">{{ .Content }}</div>
         </li>

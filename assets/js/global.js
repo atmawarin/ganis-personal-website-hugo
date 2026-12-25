@@ -469,17 +469,19 @@ for (const crawl of document.querySelectorAll("[data-crawl]")) {
   const items = [...document.querySelectorAll(".tail__item")];
   if (at && list && items.length) {
     let cur = -1, ticking = false;
+    const page = list.closest(".tail--page");
+    const stage = () => !!page && root.classList.contains("motion") && !page.classList.contains("is-list");
     const update = () => {
       ticking = false;
-      const stage = root.classList.contains("motion");
-      const line = stage ? parseFloat(getComputedStyle(items[0]).top) + 1 : innerHeight * 0.6;
+      const line = stage() ? parseFloat(getComputedStyle(items[0]).top) + 1 : innerHeight * 0.6;
       // tops never go down the list, so a binary search finds the last one at or above the line
       let lo = 0, hi = items.length - 1, n = -1;
       while (lo <= hi) {
         const mid = (lo + hi) >> 1;
         if (items[mid].getBoundingClientRect().top <= line) { n = mid; lo = mid + 1; } else hi = mid - 1;
       }
-      // nothing shows until the list has been scrolled into; past its end, the last one scrolls away with the page
+      // the first one is there from the start, below the heading, so the page never opens empty
+      if (n < 0 && page) n = 0;
       if (n === cur) return;
       if (cur >= 0) items[cur].classList.remove("is-on");
       items.forEach((el, k) => el.classList.toggle("is-past", k < n));
@@ -492,14 +494,18 @@ for (const crawl of document.querySelectorAll("[data-crawl]")) {
     addEventListener("resize", ask);
     // a sticky item sits where the stack is, not where it falls in the list, so the browser can't scroll to it:
     // place(k) is the scroll position that makes item k the current one
-    const stage = () => root.classList.contains("motion");
     const place = (k) => list.getBoundingClientRect().top + scrollY + parseFloat(getComputedStyle(list).paddingTop)
       + k * items[0].getBoundingClientRect().height - parseFloat(getComputedStyle(items[0]).top) + 2;
     const go = (k) => { scrollTo({ top: place(k), behavior: "instant" }); update(); };
     const jump = () => {
       const m = /^#true-(\d+)$/.exec(location.hash);
-      if (m && stage()) go(Math.min(+m[1], items.length) - 1);
+      if (!m) return;
+      const k = Math.min(Math.max(+m[1], 1), items.length) - 1;
+      if (stage()) go(k); else items[k].scrollIntoView();
     };
+    // a sticky item's own id makes the browser scroll to the bottom of the stack, after any script has run.
+    // So while they are stacked the ids are off, and jump() is the only thing that answers #true-N
+    const ids = () => { if (page) items.forEach((el, k) => { if (stage()) el.removeAttribute("id"); else el.id = "true-" + (k + 1); }); };
     addEventListener("hashchange", jump);
     // Tab into a hidden item: bring it on, so the focus ring is never on an invisible link
     list.addEventListener("focusin", (e) => {
@@ -519,6 +525,30 @@ for (const crawl of document.querySelectorAll("[data-crawl]")) {
       e.preventDefault();
       go(k);
     });
+    // pick one for me, and a plain list for people who would rather just read
+    if (page) {
+      page.querySelector(".tail__tools").hidden = false;
+      const more = page.querySelector(".tail__another");
+      more.hidden = false;
+      const random = () => {
+        let k;
+        do k = Math.floor(Math.random() * items.length); while (k === cur);
+        if (stage()) go(k); else items[k].scrollIntoView({ block: "center" });
+        history.replaceState(null, "", "#true-" + (k + 1));
+      };
+      page.querySelector('[data-true="random"]').addEventListener("click", random);
+      more.addEventListener("click", random);
+      const asList = page.querySelector('[data-true="list"]');
+      asList.hidden = !root.classList.contains("motion");
+      asList.addEventListener("click", () => {
+        const on = page.classList.toggle("is-list");
+        ids();
+        asList.setAttribute("aria-pressed", String(on));
+        asList.textContent = on ? "Show one at a time" : "Show them all as a list";
+        update();
+      });
+    }
+    ids();
     jump();
     update();
   }

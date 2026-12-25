@@ -44,7 +44,8 @@
         </li>
         {{- end }}
     </ol>
-    <p class="kb__none" hidden>No board by that description. <button type="button" class="kb__reset">Show all {{ len $all }}</button></p>
+    <button type="button" class="kb__more" hidden>Show the other {{ sub (len $all) 12 }}</button>
+    <p class="kb__none" hidden><span>No board like that.</span> <button type="button" class="kb__reset">Show all {{ len $all }}</button></p>
 </section>
 {{- $js := resources.Get "js/keyboards.js" | js.Build (dict "minify" hugo.IsProduction) | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>

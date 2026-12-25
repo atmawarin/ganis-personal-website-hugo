@@ -5,6 +5,7 @@ location: "Ambarrukmo, Yogyakarta"
 date: 2019-08-18
 weight: 2
 km: 10
+rough_note: "Best 10K, which I will now defend forever"
 description: "A 10 km race at Ambarrukmo, Yogyakarta, August 2019: 1:02, still my best."
 ---
 

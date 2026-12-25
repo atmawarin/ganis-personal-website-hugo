@@ -25,7 +25,9 @@
 .theme-pintori .piece__body figure img { border: 1px solid var(--p-rule); box-shadow: 8px 8px 0 #f2b632; }
 .theme-pintori .piece__body figcaption { font-family: 'Bricolage Grotesque', sans-serif; font-size: .8rem; margin-top: 14px; color: var(--p-muted); }
 .theme-pintori .piece__body blockquote { border-left: 6px solid #f2b632; font-style: italic; }
-@media (max-width: 760px) { .theme-pintori .piece__ornament { opacity: .3; } .theme-pintori .piece__body figure { margin: 2em 0; } }
+@media (max-width: 760px) { .theme-pintori .piece__ornament span { width: 42px; height: 42px; font-size: 1.2rem; }
+  .theme-pintori .piece__ornament span:nth-child(1) { right: 4%; top: 64px; } .theme-pintori .piece__ornament span:nth-child(2) { right: 13%; top: 122px; }
+  .theme-pintori .piece__ornament span:nth-child(n+3) { display: none; } .theme-pintori .piece__body figure { margin: 2em 0; } }
 
 /* The appendix: all seventy-one, each with its score on a key. */
 .kb { max-width: 72rem; margin: clamp(56px, 9vw, 120px) auto 0; font-family: var(--p-text); scroll-margin-top: 16px; }
@@ -69,3 +71,6 @@
   .kb__name { margin-top: 0; }
   .kb__score { right: auto; left: 6px; top: -8px; width: 36px; height: 36px; font-size: .95rem; }
 }
+.kb__more { display: block; width: 100%; margin-top: 32px; min-height: 52px; font: 700 1rem var(--p-meta); color: var(--p-ink); background: #f2b632; border: 1.5px solid var(--p-ink); border-radius: 6px; box-shadow: 0 4px 0 var(--p-ink); cursor: pointer; }
+.kb__more[hidden] { display: none; }
+.kb__item.is-later { display: none; }

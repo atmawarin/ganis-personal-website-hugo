@@ -4,7 +4,7 @@
     <h1 class="title-block__h">{{ .Title }}</h1>
     {{ with .Content }}<div class="title-block__dek">{{ . }}</div>{{ end }}
 </section>
-<div class="notes">
+<div class="notes notes--three">
     {{ range .Pages.ByWeight }}
     <article class="note">
         <span class="note__kind">{{ .Params.type }}</span>

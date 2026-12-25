@@ -274,7 +274,7 @@ main > * { width: min(100% - 2 * var(--gutter), var(--wide) - 2 * var(--gutter))
   line-height: 0.9;
   letter-spacing: -0.035em;
 }
-.title-block__dek { max-width: 46rem; font-size: clamp(1.15rem, 1.7vw, 1.35rem); color: var(--ink-2); margin: 44px 0 0; }
+.title-block__dek { max-width: 46rem; font-size: clamp(1.15rem, 1.7vw, 1.35rem); color: var(--ink-2); margin: clamp(20px, 2.4vw, 30px) 0 0; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
 .filters button, .filters a {
   font-family: var(--f-mono);
@@ -326,6 +326,10 @@ main > * { width: min(100% - 2 * var(--gutter), var(--wide) - 2 * var(--gutter))
 .tail__years { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 14px; }
 .tail__years a { font-family: var(--f-mono); font-size: 0.76rem; font-variant-numeric: lining-nums tabular-nums; padding: 9px 0; color: var(--muted); }
 @media (hover: hover) { .tail__years a:hover { color: var(--red); } }
+.tail--page.is-list .tail__head { display: contents; }
+.tail--page.is-list .tail__head > * { max-width: 36rem; margin-left: auto; margin-right: auto; }
+.tail--page.is-list .tail__years { position: sticky; top: 0; z-index: 2; padding: 4px 0; background: var(--paper); }
+.tail--page.is-list .tail__item { scroll-margin-top: 72px; }
 .tail--page:is(.is-list, .is-top) .tail__count { visibility: hidden; }
 .tail__another { margin: -6px -12px -6px 10px; padding: 0 14px; min-height: 40px; border: 0; border-left: 1px solid var(--rule); background: none; color: var(--red); font: inherit; letter-spacing: inherit; cursor: pointer; }
 .tail__another[hidden] { display: none; }
@@ -555,9 +559,8 @@ main > * { width: min(100% - 2 * var(--gutter), var(--wide) - 2 * var(--gutter))
    favourite stars; every other mark is a stamp the visitor lands (global.js). */
 .shelf-head { padding-bottom: 12px; }
 .shelf-star { color: var(--red); }
-.shelf-hint { margin-top: 18px; text-transform: none; letter-spacing: 0.04em; }
 kbd { font-family: var(--f-mono); font-size: 0.72em; font-weight: 500; padding: 1px 5px; border: 1px solid currentColor; border-radius: 3px; line-height: 1.2; }
-@media (hover: none) { .shelf-hint, .shelf-tools kbd, .card__stamp kbd { display: none; } }
+@media (hover: none) { .shelf-tools kbd, .card__stamp kbd { display: none; } }
 .shelf-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 18px; }
 .shelf-btn {
   font-family: var(--f-mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase;
@@ -595,7 +598,7 @@ kbd { font-family: var(--f-mono); font-size: 0.72em; font-weight: 500; padding: 
   .shelf-tools { flex-wrap: nowrap; gap: 8px; }
   .shelf-btn { flex: 1; justify-content: center; padding: 10px 6px; font-size: 0.68rem; letter-spacing: 0.02em; }
   .shelf-tally { display: none; }
-  .shelf-subjects { flex-wrap: nowrap; overflow-x: auto; margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); scrollbar-width: none; }
+  .shelf-subjects { flex-wrap: nowrap; overflow-x: auto; width: calc(100% - var(--gutter)); margin-right: 0; margin-left: var(--gutter); padding-right: var(--gutter); scrollbar-width: none; }
   .shelf-subjects > * { flex: none; }
 }
 
@@ -671,6 +674,7 @@ kbd { font-family: var(--f-mono); font-size: 0.72em; font-weight: 500; padding: 
 .row.is-preview .row__ink::before { opacity: 1; transform: rotate(var(--tilt, -2deg)) scale(1); transition: transform 120ms cubic-bezier(.2, .9, .3, 1), opacity 60ms; }
 .row.is-stamped .row__ink::before { opacity: 0; }
 .row.is-open { min-height: 150px; }
+.row:is(.is-open, .is-stamped, .is-preview) .row__status { visibility: hidden; } /* the stamp says it */
 .row.is-preview, .row.is-open { z-index: 3; }
 
 /* closed, a row shows one line; opened, the whole line and the back of the card */
@@ -703,6 +707,9 @@ kbd { font-family: var(--f-mono); font-size: 0.72em; font-weight: 500; padding: 
   .row__pocket img { width: 54px; left: 4px; }
   .row__strike { width: 100%; }
   .row__title { font-size: 1.16rem; }
+  /* the card already says the year; the column only appears to be stamped */
+  .is-enhanced .row { min-height: 0; }
+  .is-enhanced .row:not(.is-open, .is-stamped) .row__date { display: none; }
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .row__pocket::after { background: #efe8da; } }
 :root[data-theme="dark"] .row__pocket::after { background: #efe8da; }
@@ -747,7 +754,7 @@ kbd { font-family: var(--f-mono); font-size: 0.72em; font-weight: 500; padding: 
 @media (max-width: 900px) { .run-split { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) {
   .race { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "date dist" "name name" "way way" "where where" "body body"; }
-  .years__row { grid-template-columns: 3rem minmax(0, 1fr) 5rem; grid-template-areas: "y track km" "note note note"; gap: 2px 12px; }
+  .years__row { grid-template-columns: 3rem minmax(0, 1fr) 5.6rem; grid-template-areas: "y track km" "note note note"; gap: 2px 12px; }
 }
 .run-prose { max-width: 38rem; }
 .asof { margin: 10px 0 0; font-family: var(--f-mono); font-size: 0.72rem; color: var(--muted); }
@@ -840,6 +847,9 @@ kbd { font-family: var(--f-mono); font-size: 0.72em; font-weight: 500; padding: 
 .note__kind { font-family: var(--f-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); }
 .note h2 { font-family: var(--f-display); font-weight: 700; font-size: 1.5rem; line-height: 1.15; margin: 4px 0 8px; }
 .note__body { font-size: 1.05rem; }
+.notes--three { columns: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 40px 36px; }
+.notes--three .note { border: 0; margin: 0; padding: 0; }
+.notes--three .note img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin: 12px 0 14px; border: 1px solid var(--ink); }
 .note__body p { margin: 0 0 0.7em; }
 
 /* ---------- colophon page ---------- */
@@ -867,7 +877,6 @@ kbd { font-family: var(--f-mono); font-size: 0.72em; font-weight: 500; padding: 
 
 /* ---------- round 2 additions ---------- */
 .piece__body hr + p, .piece__body h2 + p, .piece__body h3 + p, .piece__body > p:first-child { text-indent: 0 !important; }
-.home-latest .specimen-row__no { visibility: hidden; }
 .proof { margin-top: 14px; font-family: var(--f-mono); font-size: 0.8rem; }
 .proof summary { cursor: pointer; color: var(--red); letter-spacing: .06em; text-transform: uppercase; display: inline-block; padding: 10px 0; list-style: none; }
 .proof summary::-webkit-details-marker { display: none; }

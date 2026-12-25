@@ -24,7 +24,6 @@
     <p class="slug">Reading · {{ len $books }} books</p>
     <h1 class="title-block__h">The shelf</h1>
     <p class="title-block__dek">{{ with site.GetPage "/reading" }}{{ .Params.description }}{{ end }} A <span class="shelf-star">★</span> marks a favourite.</p>
-    <p class="shelf-hint slug" hidden>Open a book · drag a year down its card · <kbd>F</kbd> favourites · <kbd>N</kbd> a favourite for me · <kbd>S</kbd> stamp the year</p>
     <div class="shelf-tools" hidden>
         <button type="button" class="shelf-btn" data-act="favs" aria-pressed="false" aria-keyshortcuts="F">Show my favourites <kbd>F</kbd></button>
         <button type="button" class="shelf-btn" data-act="pick" aria-keyshortcuts="N">Stamp me a favourite <kbd>N</kbd></button>
@@ -87,7 +86,7 @@
                         <p class="row__line{{ if $quote }} row__line--quote{{ end }}"{{ if $isID }} lang="id"{{ end }}>{{ $lead }}{{ with $rest }}<span class="row__more">{{ . }}</span>{{ end }}</p>
                         {{- end }}
                         {{- with $sub }}<p class="row__sub">{{ . }}</p>{{ end }}
-                        {{ partial "shelf-back.html" (dict "book" . "stars" $stars "reading" $reading "byAuthor" $byAuthor "favsIn" $favsIn "allIn" $allIn "i" $seen) }}
+                        {{ partial "shelf-back.html" (dict "book" . "stars" $stars "byAuthor" $byAuthor "favsIn" $favsIn "allIn" $allIn "i" $seen) }}
                     </div>
                     <div class="row__date"><span class="row__y">{{ $y }}</span>{{ if $reading }} <span class="row__status">reading</span>{{ end }}<span class="row__ink" aria-hidden="true"></span></div>
                     <div class="row__pocket">

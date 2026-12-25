@@ -1,9 +1,9 @@
 {{- /*
-  The back of a book's card, seen when the row is opened: my verdict, what I wrote about it
+  The back of a book's card, seen when the row is opened: my stars if it has any, what I wrote about it
   elsewhere on this site, and where to go next. Without JavaScript it is simply always there.
-  Context: book, stars, reading, byAuthor, favsIn, allIn, i
+  Context: book, stars, byAuthor, favsIn, allIn, i
 */ -}}
-{{- $b := .book }}{{ $i := .i }}
+{{- $b := .book }}{{ $i := .i }}{{ $mine := partial "shelf-title.html" $b }}
 {{- $links := index hugo.Data.shelf $b.File.ContentBaseName }}
 {{- $kin := slice }}{{ $seen := dict $b.RelPermalink true $b.File.ContentBaseName true }}
 {{- range split (replaceRE ` *(&| and ) *` ", " ($b.Params.authors | default "")) ", " }}{{ range index $.byAuthor (strings.TrimSpace .) }}
@@ -16,13 +16,11 @@
     {{- with $pool }}{{ $near = index . (mod $i (len .)) }}{{ end }}
 {{- end }}{{ end }}
 <div class="row__back">
-    <p class="row__verdict">
-        {{- if .reading }}Still reading. No verdict yet.
-        {{- else if gt .stars 1 }}{{ .stars }} stars from me.
-        {{- else if .stars }}A favourite.
-        {{- else if findRE `\x{1F4A9}` $b.Title 1 }}Not for me.
-        {{- else }}Read it. No star.{{ end -}}
-    </p>
+    {{- $verdict := "" }}
+    {{- if gt .stars 1 }}{{ $verdict = printf "%d stars from me." .stars }}{{ else if .stars }}{{ $verdict = "A favourite." }}{{ else if findRE `\x{1F4A9}` $b.Title 1 }}{{ $verdict = "Not for me." }}{{ end }}
+    {{- with $verdict }}
+    <p class="row__verdict">{{ . }}</p>
+    {{- end }}
     {{- range $links }}
     {{- if .essay }}{{ $said := .said }}{{ with site.GetPage (printf "/articles/%s" .essay) }}
     <div class="row__ref"{{ if and $said (eq .Params.lang_code "id") }} lang="id"{{ end }}>
@@ -41,7 +39,7 @@
     {{- end }}
     {{- end }}
     {{- with $kin }}
-    <p class="row__go">Same author, same shelf: {{ range $k, $p := . }}{{ if $k }}, {{ end }}<a href="#{{ .File.ContentBaseName | anchorize }}">{{ partial "shelf-title.html" . }}</a>{{ end }}</p>
+    <p class="row__go">Same author, same shelf: {{ range $k, $p := . }}{{ if $k }}, {{ end }}<a href="#{{ .File.ContentBaseName | anchorize }}">{{ $t := partial "shelf-title.html" . }}{{ if eq $t $mine }}the other {{ end }}{{ $t }}</a>{{ end }}</p>
     {{- end }}
     {{- with $near }}
     <p class="row__go">Same subject{{ if $starred }}, with a star{{ end }}: <a href="#{{ .File.ContentBaseName | anchorize }}">{{ partial "shelf-title.html" . }}</a></p>

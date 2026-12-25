@@ -157,7 +157,7 @@ const shelf = document.querySelector(".shelf-cards");
 if (shelf) {
   const root = document.documentElement;
   root.classList.add("is-enhanced");
-  document.querySelectorAll(".shelf-hint, .shelf-tools, .shelf-subjects, .card__stamp").forEach((el) => (el.hidden = false));
+  document.querySelectorAll(".shelf-tools, .shelf-subjects, .card__stamp").forEach((el) => (el.hidden = false));
 
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const canHover = matchMedia("(hover: hover)");

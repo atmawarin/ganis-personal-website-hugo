@@ -1,5 +1,6 @@
 ---
 title: "👻 How to cultivate the concept of fearless to Zen and Zia?"
+description: "A question about how to teach two children to be fearless."
 type: "question"
 date: 2022-06-29
 ---

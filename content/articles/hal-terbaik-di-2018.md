@@ -20,7 +20,7 @@ Idenya saya curi dari Austin Kleon dan *Show Your Work*-nya. Kleon percaya mendo
 
 ## Artikel menarik
 
-- [Everything easy is hard again](https://frankchimero.com/writing/everything-easy-is-hard-again/) oleh Frank Chimero. Saya membaca ini waktu mencoba coding lagi setelah berbulan-bulan hiatus, dan rasanya seperti ditulis tentang saya. Chimero bercerita bagaimana web development yang dulu terasa sederhana sekarang terasa seperti belajar dari nol. CSS Grid, React, tooling yang ganti setiap 6 bulan. Dunia front-end bergerak terlalu cepat untuk orang yang sempat berhenti sebentar. Setelah membacanya, saya merasa bodohnya tidak sendirian.
+- [Everything easy is hard again](https://frankchimero.com/blog/2018/everything-easy/) oleh Frank Chimero. Saya membaca ini waktu mencoba coding lagi setelah berbulan-bulan hiatus, dan rasanya seperti ditulis tentang saya. Chimero bercerita bagaimana web development yang dulu terasa sederhana sekarang terasa seperti belajar dari nol. CSS Grid, React, tooling yang ganti setiap 6 bulan. Dunia front-end bergerak terlalu cepat untuk orang yang sempat berhenti sebentar. Setelah membacanya, saya merasa bodohnya tidak sendirian.
 
 - [Why I don't use my real photo](https://www.kapwing.com/blog/why-i-dont-use-my-real-photo/) by Julia Enthoven. Saya biasanya berusaha melihat sisi positif dari segala hal, tapi saya harus mengaku: men can be utter pig. Enthoven menulis tentang pengalamannya sebagai female founder yang sengaja tidak memasang foto asli di internet supaya tidak dilecehkan. Saya tidak pernah harus memikirkan hal seperti itu. Artikel ini membuat saya sadar betapa banyak hal yang saya take for granted, cuma karena saya laki-laki.
 
@@ -81,7 +81,7 @@ Ini tahun pertama saya serius lari. Masih lambat, dan masih berat, dalam arti ha
 
 ## Hal baru yang saya lakukan
 
-- **Jadi mentor di [Binar Academy](http://binar.co.id/academy).** Menyenangkan. Mengajar product management ke orang yang eager to learn mengingatkan saya kenapa dulu saya jatuh cinta dengan bidang ini.
+- **Jadi mentor di [Binar Academy](https://www.binar.co.id/).** Menyenangkan. Mengajar product management ke orang yang eager to learn mengingatkan saya kenapa dulu saya jatuh cinta dengan bidang ini.
 - **Lari 10k race di Adi Sutjipto.** Rutenya bagus sekali. Tahun depan saya datang lagi.
 - **Mencoba bangun 4:30 AM setiap pagi.** Total berhasil: 39 kali. Dari 365 hari. Oke, ini bukan success story. Anggap saja pemanasan.
 

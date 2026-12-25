@@ -1,5 +1,5 @@
 /* Giovanni Pintori, Olivetti 1953: keys as confetti, red and yellow on cream. */
-.theme-pintori { --p-bg:#f6f1e7; --p-ink:#1d1b18; --p-muted:#5e574c; --p-accent:#d7262a; --p-rule:rgba(29,27,24,.18);
+.theme-pintori { --p-bg:#f6f1e7; --p-ink:#1d1b18; --p-muted:#5e574c; --p-accent:#c41f23; --p-rule:rgba(29,27,24,.18);
   --p-display:'Bricolage Grotesque','Helvetica Neue',sans-serif; --p-text:'Lora',Georgia,serif; --p-meta:'Bricolage Grotesque',sans-serif; --p-measure: 36em; --p-size: clamp(1.08rem,1.2vw,1.2rem); --p-lh:1.65; }
 .theme-pintori .piece { overflow: hidden; }
 .theme-pintori .piece__ornament { display: block; position: absolute; inset: 0 0 auto 0; height: 560px; pointer-events: none; }
@@ -25,4 +25,52 @@
 .theme-pintori .piece__body figure img { border: 1px solid var(--p-rule); box-shadow: 8px 8px 0 #f2b632; }
 .theme-pintori .piece__body figcaption { font-family: 'Bricolage Grotesque', sans-serif; font-size: .8rem; margin-top: 14px; color: var(--p-muted); }
 .theme-pintori .piece__body blockquote { border-left: 6px solid #f2b632; font-style: italic; }
-@media (max-width: 760px) { .theme-pintori .piece__ornament { opacity: .3; } .theme-pintori .piece__body figure { margin: 2em 0; } }
+@media (max-width: 760px) { .theme-pintori .piece__ornament span { width: 42px; height: 42px; font-size: 1.2rem; }
+  .theme-pintori .piece__ornament span:nth-child(1) { right: 4%; top: 64px; } .theme-pintori .piece__ornament span:nth-child(2) { right: 13%; top: 122px; }
+  .theme-pintori .piece__ornament span:nth-child(n+3) { display: none; } .theme-pintori .piece__body figure { margin: 2em 0; } }
+
+/* The appendix: all seventy-one, each with its score on a key. */
+.kb { max-width: 72rem; margin: clamp(56px, 9vw, 120px) auto 0; font-family: var(--p-text); scroll-margin-top: 16px; }
+.kb__slug, .kb__meta, .kb__count, .kb__field span, .kb__keys legend { font-family: var(--p-meta); font-size: .8rem; font-weight: 600; color: var(--p-muted); margin: 0; }
+.kb__h { font-family: var(--p-display); font-weight: 800; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1; letter-spacing: -.02em; margin: 8px 0 14px; }
+.kb__lede { margin: 0; max-width: 38em; line-height: 1.6; }
+.kb__tools { display: flex; flex-wrap: wrap; align-items: end; gap: 16px 20px; margin-top: 28px; padding: 18px 0; border-top: 4px solid var(--p-ink); }
+.kb__tools[hidden] { display: none; }
+.kb__field { display: grid; gap: 6px; }
+.kb__field:first-child { flex: 1 1 15rem; }
+.kb__field input, .kb__field select { font: 500 1rem var(--p-meta); color: var(--p-ink); background: #fff; border: 1.5px solid var(--p-ink); border-radius: 6px; min-height: 44px; padding: 8px 12px; width: 100%; }
+.kb__keys { border: 0; padding: 0; margin: 0; display: flex; gap: 8px; }
+.kb__keys legend { padding: 0; margin-bottom: 6px; }
+.kb__keys label { position: relative; cursor: pointer; }
+.kb__keys input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.kb__keys span { display: grid; place-items: center; min-height: 40px; padding: 0 14px; font: 700 .9rem var(--p-meta); background: #fff; border: 1.5px solid var(--p-ink); border-radius: 6px; box-shadow: 0 4px 0 var(--p-ink); }
+.kb__keys input:checked + span { background: #f2b632; box-shadow: 0 1px 0 var(--p-ink); transform: translateY(3px); }
+.kb__keys input:focus-visible + span { outline: 2px solid var(--p-accent); outline-offset: 3px; }
+.kb__count { flex-basis: 100%; }
+.kb__list { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 40px 28px; }
+.kb__item { position: relative; scroll-margin-top: 24px; }
+.kb__item[hidden] { display: none; }
+.kb__pic { aspect-ratio: 4 / 3; background: #e9e1d1; border-radius: 6px; overflow: hidden; display: grid; place-items: center; }
+.kb__pic img { width: 100%; height: 100%; object-fit: cover; }
+.kb__nophoto { font: 600 .85rem var(--p-meta); color: var(--p-muted); }
+.kb__name { font-family: var(--p-display); font-weight: 800; font-size: 1.15rem; line-height: 1.2; margin: 14px 0 2px; }
+.kb__meta b { color: var(--p-accent); }
+.kb__line { margin: 6px 0 0; font-size: 1rem; line-height: 1.5; }
+.kb__score { position: absolute; top: -10px; right: 10px; margin: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 7px; background: #1d1b18; color: #fff; font: 800 1.15rem var(--p-display); font-variant-numeric: lining-nums tabular-nums; box-shadow: 0 4px 0 rgba(0,0,0,.35); transform: rotate(-4deg); }
+.kb__item:nth-child(3n) .kb__score { transform: rotate(5deg); }
+.kb__item:nth-child(4n+1) .kb__score { transform: rotate(-8deg); }
+.kb__item.is-kept .kb__score { background: #c41f23; }
+.kb__item:target .kb__pic { outline: 4px solid #f2b632; outline-offset: 4px; }
+.kb__none { margin: 28px 0 0; }
+.kb__reset { font: inherit; background: none; border: 0; padding: 10px 0; text-decoration: underline; cursor: pointer; }
+.piece__jump { color: inherit; }
+@media (max-width: 560px) {
+  .kb__list { grid-template-columns: 1fr; gap: 26px; }
+  .kb__item { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 0 16px; }
+  .kb__pic { aspect-ratio: 1; }
+  .kb__name { margin-top: 0; }
+  .kb__score { right: auto; left: 6px; top: -8px; width: 36px; height: 36px; font-size: .95rem; }
+}
+.kb__more { display: block; width: 100%; margin-top: 32px; min-height: 52px; font: 700 1rem var(--p-meta); color: var(--p-ink); background: #f2b632; border: 1.5px solid var(--p-ink); border-radius: 6px; box-shadow: 0 4px 0 var(--p-ink); cursor: pointer; }
+.kb__more[hidden] { display: none; }
+.kb__item.is-later { display: none; }

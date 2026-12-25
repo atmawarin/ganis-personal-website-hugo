@@ -1,5 +1,6 @@
 ---
 title: "🤔 Why there is an obese doctor?"
+description: "A question about knowing what is healthy and doing it."
 type: "question"
 date: 2022-05-02
 ---

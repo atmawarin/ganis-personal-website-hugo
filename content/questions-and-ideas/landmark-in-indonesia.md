@@ -1,5 +1,6 @@
 ---
 title: "🕋 Unsplash for major landmark in Indonesia"
+description: "An idea for a free photo library of landmarks in Indonesia."
 type: "idea"
 date: 2022-01-24
 ---

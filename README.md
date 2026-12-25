@@ -66,6 +66,22 @@ Notes
   - CSS: `assets/css/main.css`
   - JS: `assets/js/global.js`, `assets/js/plugins/*`
 
+## Data files
+| File | What it holds |
+|---|---|
+| `data/home.yaml` | Home page copy and the true things. Never edited by the files below |
+| `data/keyboards.yaml` | All 71 rows of the keyboard database, one sentence each; shown under the essay with `appendix: "keyboards"` |
+| `data/shelf.yaml` | Which essay, page or true thing mentions which book. `said` is copied word for word from the essay |
+| `data/true_links.yaml` | Which true things have a longer version, and where |
+| `data/next.yaml` | The essay offered at the end of each essay. Add a line here when you publish one |
+| `data/onward.yaml` | The "Next" line at the foot of every other page |
+| `data/running.json` | The yearly distances on `/running/`; refresh by hand from the log. Race lines come from `km`, `rough` (the wavy kilometres) and `rough_note` in `content/running/*.md` |
+
+## Checks
+- `node tools/check-data.mjs`: keyboard count (71, five kept), quotes from essays word for word, every essay has a next one in its own language, every content file has a `description`.
+- `node tools/check-links.mjs public`: every internal link, `#anchor` and image, after a build.
+- GitHub runs both on every pull request (`.github/workflows/check.yml`). It deploys nothing.
+
 ## SEO & Social
 - Open Graph: Hugo internal template + `og:image` from `.Params.image` or `.Params.cover`
 - Twitter cards: `summary_large_image` when cover is present

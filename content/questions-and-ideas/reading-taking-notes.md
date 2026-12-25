@@ -1,5 +1,6 @@
 ---
 title: "📝 Reading and taking note as a class in Elementary School"
+description: "An idea to teach reading and note-taking in elementary school."
 type: "idea"
 date: 2022-01-26
 ---

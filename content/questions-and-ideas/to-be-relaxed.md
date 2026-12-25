@@ -1,5 +1,6 @@
 ---
 title: "✅ To be relaxed with inbox. Imagine you are a librarian."
+description: "An idea for staying calm about your inbox: imagine you are a librarian."
 type: "idea"
 date: 2022-06-09
 ---

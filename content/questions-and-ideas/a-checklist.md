@@ -1,5 +1,6 @@
 ---
 title: 🔥 A checklist of "You'll be disappointed because you didn't do this before and during the project".
+description: "An idea for a checklist of what to do before and during a project, so nobody is disappointed after it."
 type: "idea"
 ---
 

@@ -1,7 +1,45 @@
 {
   "source": "running-log data/stats.json, refreshed by hand. Update these when you update the as-of date.",
   "as_of": "2026-09-27",
-  "ytd_2026": { "km": 341.9, "runs": 90 },
-  "ytd_2025_same_period": { "km": 127.6 },
-  "best_year": { "year": 2021, "km": 944.4 }
+  "ytd_2026": {
+    "km": 341.9,
+    "runs": 90
+  },
+  "ytd_2025_same_period": {
+    "km": 127.6
+  },
+  "best_year": {
+    "year": 2021,
+    "km": 944.4
+  },
+  "years": [
+    {
+      "y": "2019",
+      "km": 821,
+      "note": "179 runs, says my journal"
+    },
+    {
+      "y": "2020",
+      "km": 245,
+      "note": "68 runs, says my journal, which added: 'Shame...'"
+    },
+    {
+      "y": "2021",
+      "km": 944.4,
+      "journal": 1123,
+      "note": "says the log. My journal says 1,123. I believe the log and prefer the journal"
+    },
+    {
+      "y": "2025",
+      "km": 127.6,
+      "note": "by late September"
+    },
+    {
+      "y": "2026",
+      "km": 341.9,
+      "note": "by late September, over 90 runs",
+      "now": true
+    }
+  ],
+  "years_source": "2019, 2020: data/home.yaml, already published on /true/. 2021 journal figure: content/articles/water-station.md. The rest: the log. Only figures the site already publishes go here."
 }

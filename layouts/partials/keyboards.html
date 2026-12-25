@@ -1,0 +1,51 @@
+{{- /*
+  Appendix to "Seventy-One Keyboards": every row of the database, as a plain ordered list.
+  The list works without JavaScript; assets/js/keyboards.js unhides the search and filters.
+*/ -}}
+{{- $all := hugo.Data.keyboards }}
+{{- $kept := where $all "kept" true }}
+{{- $layouts := slice "Alice" "TKL" "75%" "65%" "60%" "40%" "Full Size" "Macro Pad" }}
+<section class="kb" id="the-seventy-one" aria-labelledby="kb-h">
+    <header class="kb__head">
+        <p class="kb__slug">Appendix</p>
+        <h2 class="kb__h" id="kb-h">All {{ len $all }} of them</h2>
+        <p class="kb__lede">The whole database, highest score first. The score is out of 30, because sound counts double. Each board gets one sentence, which is more than some of them got at the time.</p>
+    </header>
+    <form class="kb__tools" role="search" aria-label="Keyboards" hidden>
+        <label class="kb__field"><span>Search</span><input type="search" name="q" placeholder="thocc, Alice, Jaguar…" autocomplete="off" spellcheck="false"></label>
+        <label class="kb__field"><span>Layout</span>
+            <select name="layout">
+                <option value="">Any layout</option>
+                {{- range $layouts }}<option value="{{ . }}">{{ . }} ({{ len (where $all "layout" .) }})</option>{{ end }}
+                <option value="-">Never filed ({{ len (where $all "layout" "") }})</option>
+            </select>
+        </label>
+        <fieldset class="kb__keys">
+            <legend>Status</legend>
+            <label><input type="radio" name="status" value="" checked><span>All {{ len $all }}</span></label>
+            <label><input type="radio" name="status" value="kept"><span>Kept {{ len $kept }}</span></label>
+            <label><input type="radio" name="status" value="gone"><span>Gone {{ sub (len $all) (len $kept) }}</span></label>
+        </fieldset>
+        <p class="kb__count" role="status"></p>
+    </form>
+    <ol class="kb__list">
+        {{- range $all }}
+        <li class="kb__item{{ if .kept }} is-kept{{ end }}" id="kb-{{ .slug }}" data-layout="{{ .layout | default "-" }}" data-status="{{ if .kept }}kept{{ else }}gone{{ end }}">
+            <div class="kb__pic">
+                {{- if .photo }}<img src="{{ printf "images/articles/keyboards/71/%s.webp" .slug | relURL }}" alt="The {{ .name }} keyboard" width="480" height="360" loading="lazy" decoding="async">
+                {{- else }}<span class="kb__nophoto">No photo</span>{{ end }}
+            </div>
+            <div class="kb__text">
+                <h3 class="kb__name">{{ .name }}</h3>
+                <p class="kb__meta">{{ with .layout }}{{ . }} · {{ end }}{{ if .kept }}<b>Kept</b>{{ else if .owner }}Went home to {{ .owner }}{{ else }}Sold or returned{{ end }}</p>
+                <p class="kb__line">{{ partial "smart.html" .line }}</p>
+            </div>
+            <p class="kb__score">{{ if .score }}<span class="visually-hidden">Score </span>{{ .score }}{{ else }}<span class="visually-hidden">Never scored</span><span aria-hidden="true">0</span>{{ end }}</p>
+        </li>
+        {{- end }}
+    </ol>
+    <button type="button" class="kb__more" hidden>Show the other {{ sub (len $all) 12 }}</button>
+    <p class="kb__none" hidden><span>No board like that.</span> <button type="button" class="kb__reset">Show all {{ len $all }}</button></p>
+</section>
+{{- $js := resources.Get "js/keyboards.js" | js.Build (dict "minify" hugo.IsProduction) | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>

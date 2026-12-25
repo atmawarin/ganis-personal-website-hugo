@@ -1,0 +1,47 @@
+{{- /*
+  The back of a book's card, seen when the row is opened: my stars if it has any, what I wrote about it
+  elsewhere on this site, and where to go next. Without JavaScript it is simply always there.
+  Context: book, stars, byAuthor, favsIn, allIn, i
+*/ -}}
+{{- $b := .book }}{{ $i := .i }}{{ $mine := partial "shelf-title.html" $b }}
+{{- $links := index hugo.Data.shelf $b.File.ContentBaseName }}
+{{- $kin := slice }}{{ $seen := dict $b.RelPermalink true $b.File.ContentBaseName true }}
+{{- range split (replaceRE ` *(&| and ) *` ", " ($b.Params.authors | default "")) ", " }}{{ range index $.byAuthor (strings.TrimSpace .) }}
+    {{- if not (index $seen .File.ContentBaseName) }}{{ $kin = $kin | append . }}{{ $seen = merge $seen (dict .File.ContentBaseName true) }}{{ end }}
+{{- end }}{{ end }}
+{{- $near := false }}{{ $starred := true }}
+{{- if not (or $links $kin) }}{{ with $b.Params.categories }}
+    {{- $pool := slice }}{{ range index $.favsIn (index . 0) }}{{ if ne .File.ContentBaseName $b.File.ContentBaseName }}{{ $pool = $pool | append . }}{{ end }}{{ end }}
+    {{- if not $pool }}{{ $starred = false }}{{ range index $.allIn (index . 0) }}{{ if ne .File.ContentBaseName $b.File.ContentBaseName }}{{ $pool = $pool | append . }}{{ end }}{{ end }}{{ end }}
+    {{- with $pool }}{{ $near = index . (mod $i (len .)) }}{{ end }}
+{{- end }}{{ end }}
+<div class="row__back">
+    {{- $verdict := "" }}
+    {{- if gt .stars 1 }}{{ $verdict = printf "%d stars from me." .stars }}{{ else if .stars }}{{ $verdict = "A favourite." }}{{ else if findRE `\x{1F4A9}` $b.Title 1 }}{{ $verdict = "Not for me." }}{{ end }}
+    {{- with $verdict }}
+    <p class="row__verdict">{{ . }}</p>
+    {{- end }}
+    {{- range $links }}
+    {{- if .essay }}{{ $said := .said }}{{ with site.GetPage (printf "/articles/%s" .essay) }}
+    <div class="row__ref"{{ if and $said (eq .Params.lang_code "id") }} lang="id"{{ end }}>
+        {{- with $said }}<p class="row__said">{{ . | markdownify }}</p>{{ end }}
+        <p class="row__go" lang="en">{{ if $said }}From my essay{{ else }}It turns up in my essay{{ end }} <a href="{{ .RelPermalink }}">{{ partial "smart.html" .Title }}&nbsp;→</a></p>
+    </div>
+    {{- end }}
+    {{- else if .truth }}{{ $start := .truth }}{{ range $k, $t := hugo.Data.home.truths }}{{ $line := $t }}{{ if reflect.IsMap $t }}{{ $line = $t.t }}{{ end }}{{ if hasPrefix $line $start }}
+    <div class="row__ref"><p class="row__go">It is also <a href="{{ "true/" | relURL }}#true-{{ add $k 1 }}">true thing number {{ add $k 1 }}&nbsp;→</a></p></div>
+    {{- end }}{{ end }}
+    {{- else if .page }}
+    <div class="row__ref">
+        {{- with .said }}<p class="row__said">{{ . | markdownify }}</p>{{ end }}
+        <p class="row__go">See <a href="{{ (site.GetPage .page).RelPermalink }}">{{ .label }}&nbsp;→</a></p>
+    </div>
+    {{- end }}
+    {{- end }}
+    {{- with $kin }}
+    <p class="row__go">Same author, same shelf: {{ range $k, $p := . }}{{ if $k }}, {{ end }}<a href="#{{ .File.ContentBaseName | anchorize }}">{{ $t := partial "shelf-title.html" . }}{{ if eq $t $mine }}the other {{ end }}{{ $t }}</a>{{ end }}</p>
+    {{- end }}
+    {{- with $near }}
+    <p class="row__go">Same subject{{ if $starred }}, with a star{{ end }}: <a href="#{{ .File.ContentBaseName | anchorize }}">{{ partial "shelf-title.html" . }}</a></p>
+    {{- end }}
+</div>

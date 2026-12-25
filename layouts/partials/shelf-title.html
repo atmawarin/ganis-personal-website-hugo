@@ -1,0 +1,3 @@
+{{- /* A book's title without its stars and without its subtitle. */ -}}
+{{- $t := replaceRE `^[\x{2B50}\x{FE0F}\x{1F4A9}\s]+` "" .Title | strings.TrimSpace -}}
+{{- return (strings.TrimSpace (index (split (replace $t " - " ": ") ": ") 0)) -}}

@@ -1,0 +1,4 @@
+{{- /* Width and height of a file in static/, so the page doesn't jump when it loads. Empty for SVG, remote or missing files. */ -}}
+{{- $out := dict }}{{ $p := strings.TrimPrefix "/" . }}
+{{- if and (findRE `(?i)\.(png|jpe?g|webp)$` $p 1) (not (hasPrefix $p "http")) (fileExists (printf "static/%s" $p)) }}{{ with imageConfig (printf "static/%s" $p) }}{{ $out = dict "w" .Width "h" .Height }}{{ end }}{{ end -}}
+{{- return $out -}}

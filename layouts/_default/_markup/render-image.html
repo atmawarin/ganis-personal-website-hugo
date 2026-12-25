@@ -1,0 +1,2 @@
+<img src="{{ .Destination | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ with partial "img-size.html" .Destination }} width="{{ .w }}" height="{{ .h }}"{{ end }} loading="lazy" decoding="async">
+{{- /* chomp */ -}}

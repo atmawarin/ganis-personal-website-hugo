@@ -1,5 +1,6 @@
 ---
 title: "☕️ Why it's hard to find a cafe that open early in the morning?"
+description: "A question about why so few cafes open early in the morning."
 type: "question"
 date: 2020-01-07
 ---

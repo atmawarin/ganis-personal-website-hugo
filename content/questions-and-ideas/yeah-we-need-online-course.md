@@ -1,5 +1,6 @@
 ---
 title: "🙄 Yeah, we need online course for director"
+description: "An idea for an online course for new directors."
 type: "idea"
 date: 2022-05-12
 ---

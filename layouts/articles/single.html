@@ -17,10 +17,13 @@
             <span>{{ .Date.Format "2 January 2006" }}</span>
             <span>{{ .ReadingTime }} {{ if $en }}min read{{ else }}menit baca{{ end }}</span>
             <span>{{ if $en }}English{{ else }}Bahasa Indonesia{{ end }}</span>
+            {{- if eq .Params.appendix "keyboards" }}
+            <span><a class="piece__jump" href="#the-seventy-one">Skip to all {{ len hugo.Data.keyboards }}&nbsp;↓</a></span>
+            {{- end }}
         </p>
     </header>
     {{ with .Params.cover }}
-    <figure class="piece__cover"><img src="{{ . | relURL }}" alt="" loading="eager" decoding="async"></figure>
+    <figure class="piece__cover"><img src="{{ . | relURL }}" alt=""{{ with partial "img-size.html" . }} width="{{ .w }}" height="{{ .h }}"{{ end }} fetchpriority="high" decoding="async"></figure>
     {{ end }}
     <div class="piece__body prose">
         {{ .Content | replaceRE `<p><strong>(\d\d:\d\d[^<]*)</strong>` `<p><strong class="ts">$1</strong>` | safeHTML }}
@@ -37,27 +40,37 @@
         </aside>
         {{ end }}
     </footer>
+    {{- if eq .Params.appendix "keyboards" }}{{ partial "keyboards.html" . }}{{ end }}
 </article>
 
 <section class="after-piece" aria-label="Keep reading">
-    <div class="after-piece__letters">
-        <p class="slug">If that was any good</p>
-        <p class="after-piece__ask">I send a letter when there&rsquo;s a new essay. That&rsquo;s the whole deal.</p>
-        {{ partial "subscribe.html" (dict "id" "essay") }}
-    </div>
     {{- $related := partialCached "related.html" . .Permalink }}
-    <div class="after-piece__next">
-        <p class="slug">Another specimen</p>
+    <div class="after-piece__next"{{ with .Params.lang_code }} lang="{{ . }}"{{ end }}>
+        {{- range first 1 $related }}{{ $rs := index hugo.Data.styles (.Params.style | default "") }}
+        <a class="next-essay" href="{{ .RelPermalink }}">
+            <span class="slug">{{ if $en }}Read this next{{ else }}Baca berikutnya{{ end }}</span>
+            <span class="next-essay__title" {{ with $rs }}style="{{ partial "face.html" . | safeCSS }}"{{ end }}>{{ partial "smart.html" .Title }}</span>
+            <span class="next-essay__dek">{{ partial "smart.html" (.Params.dek | default .Params.description) }}</span>
+            <span class="mini-index__meta">{{ .ReadingTime }} {{ if $en }}min{{ else }}menit{{ end }}{{ with $rs }} · after {{ partial "smart.html" .designer }}, {{ .year }}{{ end }}</span>
+        </a>
+        {{- end }}
+        <p class="slug">{{ if $en }}Or one of these{{ else }}Atau salah satu dari ini{{ end }}</p>
         <ol class="mini-index">
-        {{ range $related }}{{ $rs := index hugo.Data.styles (.Params.style | default "") }}
-            <li><a href="{{ .RelPermalink }}"><span class="mini-index__title" {{ with $rs }}style="{{ partial "face.html" . | safeCSS }}"{{ end }}>{{ partial "smart.html" .Title }}</span><span class="mini-index__meta">{{ with $rs }}{{ partial "smart.html" .designer }}, {{ .year }}{{ end }}</span></a></li>
+        {{ range after 1 $related }}{{ $rs := index hugo.Data.styles (.Params.style | default "") }}
+            <li><a href="{{ .RelPermalink }}"><span class="mini-index__title" {{ with $rs }}style="{{ partial "face.html" . | safeCSS }}"{{ end }}>{{ partial "smart.html" .Title }}</span><span class="mini-index__dek">{{ partial "smart.html" (.Params.dek | default .Params.description) }}</span></a></li>
         {{ end }}
         </ol>
+        {{ partial "essay-books.html" . }}
         <nav class="prevnext" aria-label="Essays">
             {{ with $all.Prev . }}<a rel="prev" href="{{ .RelPermalink }}">← Older</a>{{ end }}
             <a href="{{ "articles/" | relURL }}">All essays</a>
             {{ with $all.Next . }}<a rel="next" href="{{ .RelPermalink }}">Newer →</a>{{ end }}
         </nav>
+    </div>
+    <div class="after-piece__letters">
+        <p class="slug">If that was any good</p>
+        <p class="after-piece__ask">I send a letter when there&rsquo;s a new essay. That&rsquo;s the whole deal.</p>
+        {{ partial "subscribe.html" (dict "id" "essay") }}
     </div>
 </section>
 {{ end }}

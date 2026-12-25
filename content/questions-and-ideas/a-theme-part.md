@@ -1,5 +1,6 @@
 ---
 title: "🎡 A theme park that allow you to experience season"
+description: "An idea for a theme park where you can visit the seasons."
 type: "idea"
 date: 2022-06-02
 ---

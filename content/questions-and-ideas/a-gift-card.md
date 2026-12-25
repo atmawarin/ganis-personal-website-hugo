@@ -1,5 +1,6 @@
 ---
 title: "💵 A gift card, but contain money for lebaran."
+description: "An idea for a gift card that holds money for Lebaran."
 type: "idea"
 date: 2022-06-03
 ---

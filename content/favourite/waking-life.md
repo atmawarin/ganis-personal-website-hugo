@@ -1,5 +1,6 @@
 ---
 title: "Waking Life"
+description: "A rotoscoped film by Richard Linklater."
 image: "images/favourite/waking-life.jpeg"
 type: "Movie"
 link: "https://www.youtube.com/watch?v=SbPgprcMtjo"

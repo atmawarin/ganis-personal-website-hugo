@@ -1,5 +1,6 @@
 ---
 title: "The Earth Is Not A Cold Dead Place"
+description: "A 2003 post-rock album by Explosions in the Sky."
 image: "images/favourite/earth-is-not-dead-place.jpeg"
 type: "album"
 link: "https://open.spotify.com/album/4ENmFqXRtBpigsdIhSuNJL"

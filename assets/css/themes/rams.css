@@ -1,5 +1,5 @@
 /* Dieter Rams, Braun 1961: less, but better. Grey, white, one orange switch. */
-.theme-rams { --p-bg:#e9e7e2; --p-ink:#2b2b2b; --p-muted:#6e6c66; --p-accent:#e8611a; --p-rule:rgba(43,43,43,.15);
+.theme-rams { --p-bg:#e9e7e2; --p-ink:#2b2b2b; --p-muted:#625f59; --p-accent:#e8611a; --p-rule:rgba(43,43,43,.15);
   --p-display:'Manrope','Helvetica Neue',sans-serif; --p-text:'Manrope','Helvetica Neue',sans-serif; --p-meta:'Manrope',sans-serif; --p-measure: 36em; --p-size: clamp(1.04rem,1.1vw,1.12rem); --p-lh:1.75; }
 .theme-rams .piece__head { background: #f7f6f3; border-radius: 0; padding: clamp(28px,5vw,56px); border-top: 1px solid var(--p-rule); border-bottom: 1px solid var(--p-rule); position: relative; }
 .theme-rams .piece__head::after { content: ""; position: absolute; right: clamp(24px,4vw,48px); top: clamp(24px,4vw,48px); width: 120px; height: 120px; border-radius: 50%;
@@ -14,3 +14,4 @@
 .theme-rams .piece__body h2::before { content: ""; display: inline-block; width: 22px; height: 10px; border-radius: 6px; background: var(--p-accent); margin-right: 12px; vertical-align: middle; }
 .theme-rams .piece__body blockquote { border-left: 3px solid var(--p-accent); font-style: normal; }
 .theme-rams .specimen-card { border-radius: 0; border-color: var(--p-rule); background: #f7f6f3; }
+.theme-rams .specimen-card__kicker { color: #b04208 !important; }

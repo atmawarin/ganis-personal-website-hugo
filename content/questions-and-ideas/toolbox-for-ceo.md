@@ -1,5 +1,6 @@
 ---
 title: "🧰 Toolbox for CEO / CTO in Indonesia Startup Scene"
+description: "An idea for a shared toolbox for CEOs and CTOs of Indonesian startups."
 type: "idea"
 date: 2020-02-27
 ---

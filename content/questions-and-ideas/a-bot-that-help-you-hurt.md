@@ -1,5 +1,6 @@
 ---
 title: "🗿 A bot that help you hunt rare things in marketplace such as Tokopedia."
+description: "An idea for a bot that hunts rare things on marketplaces like Tokopedia."
 type: "idea"
 ---
 

@@ -4,12 +4,12 @@
     <h1 class="title-block__h">{{ .Title }}</h1>
     {{ with .Content }}<div class="title-block__dek">{{ . }}</div>{{ end }}
 </section>
-<div class="notes">
+<div class="notes notes--three">
     {{ range .Pages.ByWeight }}
     <article class="note">
         <span class="note__kind">{{ .Params.type }}</span>
         <h2>{{ with .Params.link }}<a href="{{ . }}" rel="noopener">{{ end }}{{ .Title }}{{ with .Params.link }}</a>{{ end }}</h2>
-        {{ with .Params.image }}<img src="{{ . | relURL }}" alt="" loading="lazy">{{ end }}
+        {{ with .Params.image }}<img src="{{ . | relURL }}" alt=""{{ with partial "img-size.html" . }} width="{{ .w }}" height="{{ .h }}"{{ end }} loading="lazy">{{ end }}
         <div class="note__body">{{ .Content }}</div>
     </article>
     {{ end }}

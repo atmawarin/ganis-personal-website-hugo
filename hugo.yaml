@@ -34,6 +34,9 @@ menus:
     - name: "Running"
       weight: 30
       url: "/running/"
+    - name: "True"
+      weight: 35
+      url: "/true/"
     - name: "About"
       weight: 40
       url: "/about/"
@@ -60,6 +63,9 @@ menus:
     - name: "Questions & ideas"
       weight: 50
       url: "/questions-and-ideas/"
+    - name: "Things that are true"
+      weight: 55
+      url: "/true/"
     - name: "Favourite things"
       weight: 60
       url: "/favourite/"

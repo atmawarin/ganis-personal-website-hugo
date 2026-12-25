@@ -1,5 +1,6 @@
 ---
 title: "✅ Who has the first todo list in history?"
+description: "A question about who wrote the first to-do list in history."
 type: "question"
 date: 2022-06-28
 ---

@@ -1,5 +1,5 @@
 /* Rodchenko, Moscow 1924: red, black, diagonals, a typeface made with a ruler. */
-.theme-rodchenko { --p-bg:#efe6d2; --p-ink:#111; --p-muted:#4b4336; --p-accent:#d1261b; --p-rule:rgba(17,17,17,.3);
+.theme-rodchenko { --p-bg:#efe6d2; --p-ink:#111; --p-muted:#4b4336; --p-accent:#bf1f15; --p-rule:rgba(17,17,17,.3);
   --p-display:'Big Shoulders Display','Oswald',sans-serif; --p-text:'PT Sans','Helvetica Neue',sans-serif; --p-meta:'Oswald',sans-serif; --p-measure: 36em; --p-size: clamp(1.08rem,1.2vw,1.2rem); --p-lh:1.6; }
 .theme-rodchenko .piece { overflow: hidden; }
 .theme-rodchenko .piece__ornament { display: block; position: absolute; inset: 0 0 auto 0; height: 640px; pointer-events: none; }

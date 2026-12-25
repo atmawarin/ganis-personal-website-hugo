@@ -1,5 +1,6 @@
 ---
 title: "🪲 Why we hate insect?"
+description: "A question about why people hate insects."
 type: "question"
 date: 2020-02-15
 ---

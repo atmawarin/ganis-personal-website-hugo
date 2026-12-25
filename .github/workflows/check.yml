@@ -1,0 +1,27 @@
+# Builds the site and checks it. It deploys nothing: Netlify does that from main.
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HUGO_VERSION: 0.163.2 # keep in step with netlify.toml
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Hugo
+        run: |
+          grep -q "HUGO_VERSION = \"$HUGO_VERSION\"" netlify.toml
+          curl -fsSL -o hugo.deb "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i hugo.deb
+      - name: Data, descriptions and keyboard count
+        run: node tools/check-data.mjs
+      - name: Build
+        run: hugo --gc --minify --panicOnWarning --baseURL https://ganisatmawarin.com/
+      - name: Links, anchors and alt text
+        run: node tools/check-links.mjs public

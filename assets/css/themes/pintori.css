@@ -1,5 +1,5 @@
 /* Giovanni Pintori, Olivetti 1953: keys as confetti, red and yellow on cream. */
-.theme-pintori { --p-bg:#f6f1e7; --p-ink:#1d1b18; --p-muted:#5e574c; --p-accent:#d7262a; --p-rule:rgba(29,27,24,.18);
+.theme-pintori { --p-bg:#f6f1e7; --p-ink:#1d1b18; --p-muted:#5e574c; --p-accent:#c41f23; --p-rule:rgba(29,27,24,.18);
   --p-display:'Bricolage Grotesque','Helvetica Neue',sans-serif; --p-text:'Lora',Georgia,serif; --p-meta:'Bricolage Grotesque',sans-serif; --p-measure: 36em; --p-size: clamp(1.08rem,1.2vw,1.2rem); --p-lh:1.65; }
 .theme-pintori .piece { overflow: hidden; }
 .theme-pintori .piece__ornament { display: block; position: absolute; inset: 0 0 auto 0; height: 560px; pointer-events: none; }

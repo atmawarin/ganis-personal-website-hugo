@@ -1,5 +1,6 @@
 ---
 title: "🃏 The Master of Prank"
+description: "An idea about the art of the prank."
 type: "idea"
 date: 2020-02-26
 ---

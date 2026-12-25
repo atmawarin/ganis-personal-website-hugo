@@ -16,3 +16,4 @@
 .theme-carson .piece__body h2 { font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(2rem, 5vw, 3.6rem); line-height: .9; transform: rotate(-3deg); color: var(--p-accent); }
 .theme-carson .piece__body blockquote { border: 0; margin: 1.6em -6%; font-family: 'Anton', sans-serif; font-style: normal; text-transform: uppercase; font-size: clamp(1.4rem, 3vw, 2.2rem); line-height: 1; color: var(--p-ink); transform: rotate(1.5deg); }
 @media (max-width: 760px) { .theme-carson .piece__kicker { position: static; transform: none; } .theme-carson .piece__body blockquote { margin: 1.6em 0; } }
+.theme-carson .piece__no, .theme-carson .specimen-card__kicker { color: #c8240c !important; }

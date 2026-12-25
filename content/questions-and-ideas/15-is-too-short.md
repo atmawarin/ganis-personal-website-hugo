@@ -1,5 +1,6 @@
 ---
 title: "⌛️ If 15 is too short, 30 is boring and 60 just too much, try 23."
+description: "An idea: when 15 minutes is too short and 30 is boring, try 23."
 type: "idea"
 date: 2022-05-27
 ---

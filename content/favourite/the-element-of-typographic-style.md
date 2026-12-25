@@ -1,9 +1,10 @@
 ---
-title: "THe ELEMENT OF TYPOGRAPHIC STYLE"
-image: "images/favourite/waking-life.jpeg"
-type: "BOOK"
-link: "https://www.youtube.com/watch?v=SbPgprcMtjo"
+title: "The Elements of Typographic Style"
+description: "The typography book by Robert Bringhurst."
+image: "images/reading/the-element-of-typographic-style.jpeg"
+type: "Book"
+link: "/reading/#the-element-of-typographic-style"
 weight: 3
 ---
 
-I used to think that philosophy and existensialism discourse is boring stuff. But Waking Alive open up the whole spectrum of world for me. With a long rambling conversation that become the hallmark of Linklater, this movie use a technique called Rotoscoping to trace the original camera recording. It's really align well with the movie theme about dreaming.
+The closest thing I have to a bible is Bringhurst's *The Elements of Typographic Style*, which says less about my faith than about my priorities. My favourite typeface is Chaparral. I'm happy to explain why, and that's the problem.

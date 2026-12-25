@@ -1,0 +1,10 @@
+# At the foot of every page that isn't an essay: where to go next, and why.
+/articles/: { to: /reading/, name: "The shelf", why: "The books behind the essays. Open one to see which essay it ended up in." }
+/reading/: { to: /true/, name: "Things that are true", why: "Shorter than a book. One at a time." }
+/true/: { to: /questions-and-ideas/, name: "Questions & ideas", why: "The things I'm less sure about." }
+/questions-and-ideas/: { to: /articles/, name: "Specimens", why: "What happens when one of these gets out of hand." }
+/running/: { to: /true/, name: "Things that are true", why: "Several of them are about running. None of them is about speed." }
+/about/: { to: /articles/garnisun/, name: "Garnisun", why: "The full story of the patrol car." }
+/favourite/: { to: /reading/, name: "The shelf", why: "More favourites, marked with a star." }
+/colophon/: { to: /articles/, name: "Specimens", why: "Every typeface here, doing its job." }
+/newsletter/: { to: /articles/, name: "Specimens", why: "What the letters are usually about." }

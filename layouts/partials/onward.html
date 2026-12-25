@@ -1,0 +1,7 @@
+{{- with index hugo.Data.onward .RelPermalink }}
+<a class="onward" href="{{ .to }}">
+    <span class="slug">Next</span>
+    <span class="onward__name">{{ partial "smart.html" .name }}&nbsp;→</span>
+    <span class="onward__why">{{ partial "smart.html" .why }}</span>
+</a>
+{{- end }}

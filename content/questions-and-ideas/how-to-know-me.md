@@ -1,5 +1,6 @@
 ---
 title: "🧠 How to know which one is me?"
+description: "A question about which version of yourself is the real one."
 type: "question"
 date: 2022-06-21
 ---

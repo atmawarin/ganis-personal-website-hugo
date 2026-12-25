@@ -1,5 +1,5 @@
 /* Wim Crouwel, Amsterdam 1968: leave the scaffolding up. */
-.theme-crouwel { --p-bg:#f4f4f0; --p-ink:#111; --p-muted:#555; --p-accent:#0d6efd; --p-rule:rgba(17,17,17,.2);
+.theme-crouwel { --p-bg:#f4f4f0; --p-ink:#111; --p-muted:#555; --p-accent:#0759d6; --p-rule:rgba(17,17,17,.2);
   --p-display:'Major Mono Display','Archivo',monospace; --p-text:'Archivo','Helvetica Neue',sans-serif; --p-meta:'Major Mono Display',monospace; --p-measure: 38em; --p-size: clamp(1.04rem,1.15vw,1.14rem); --p-lh:1.6;
   background-image: linear-gradient(rgba(13,110,253,.14) 1px, transparent 1px), linear-gradient(90deg, rgba(13,110,253,.14) 1px, transparent 1px); background-size: 24px 24px; }
 .theme-crouwel .piece__head { background: var(--p-bg); outline: 1px solid var(--p-accent); padding: 24px; }

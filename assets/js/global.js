@@ -481,6 +481,7 @@ for (const crawl of document.querySelectorAll("[data-crawl]")) {
         if (items[mid].getBoundingClientRect().top <= line) { n = mid; lo = mid + 1; } else hi = mid - 1;
       }
       // the first one is there from the start, below the heading, so the page never opens empty
+      if (page) page.classList.toggle("is-top", stage() && n < 0);
       if (n < 0 && page) n = 0;
       if (n === cur) return;
       if (cur >= 0) items[cur].classList.remove("is-on");

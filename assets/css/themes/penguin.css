@@ -12,3 +12,4 @@
 .theme-penguin .piece__body > p:first-child, .theme-penguin .piece__body h2 + p { text-indent: 0; }
 .theme-penguin .piece__body h2 { font-family: 'Gill Sans','Gill Sans MT','Lato',sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .2em; font-size: 1.05rem; text-align: center; margin: 2.4em 0 1em; }
 .theme-penguin .piece__body ul, .theme-penguin .piece__body ol { margin: .6em 0; }
+.theme-penguin .specimen-card__kicker { color: #b3420f !important; }

@@ -1,5 +1,6 @@
 ---
 title: "🥊 How you can constantly identify and weed out busy work?"
+description: "A question about finding busy work in a growing company, and removing it."
 type: "question"
 date: 2022-07-26
 ---

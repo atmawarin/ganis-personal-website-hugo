@@ -1,5 +1,6 @@
 ---
 title: "🥰 My 25 angry with my 20 while my 35 beaming proudly at him."
+description: "An idea about how your older selves judge your younger ones."
 type: "idea"
 date: 2022-05-26
 ---

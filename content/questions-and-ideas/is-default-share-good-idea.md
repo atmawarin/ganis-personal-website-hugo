@@ -1,5 +1,6 @@
 ---
 title: "🥄 Is default share would be a good idea?"
+description: "A question about whether a company should share its information by default."
 type: "question"
 date: 2022-06-23
 ---

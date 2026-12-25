@@ -1,5 +1,6 @@
 ---
 title: "⌨️ Why do the typography in notary or legal court try to mimic the ancient typewriter mode?"
+description: "A question about why Indonesian legal documents are still set like typewriter pages."
 type: "question"
 date: 2022-07-14
 ---
